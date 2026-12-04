@@ -143,7 +143,6 @@ const en = {
       sunsets: 'sunsets watched',
     },
     beenTitle: "Where I've been",
-    beenIntro: 'Hover over (or tap) a country to see its name, or zoom in on a continent.',
     mapWorld: 'Whole world',
     mapLabel: (n: number) => `World map with the ${n} countries I have visited highlighted`,
     continents: {

@@ -83,7 +83,6 @@ export default function About() {
 
       <section className="container-page py-16">
         <h2 className="text-3xl font-bold">{a.beenTitle}</h2>
-        <p className="mt-2 text-plum/70">{a.beenIntro}</p>
 
         {/* Zoom buttons: the whole world or one continent. */}
         <div className="mt-6 flex flex-wrap gap-2">

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { geoNaturalEarth1, geoPath } from 'd3-geo';
-import type { FeatureCollection } from 'geojson';
+import { geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo';
+import type { Feature, FeatureCollection, Position } from 'geojson';
 import { loadWorld, type World } from '../lib/world';
 import { MAP_SIZE, VISITED_COUNTRIES, flag, type MapView, type VisitedCountry } from '../data/visited';
 import { MapPlaceholder } from './GeoPlaceholders';
@@ -17,6 +17,31 @@ const SMALL_AREA = 40;
 /** Minimum width of a zoomed view in SVG units, so a continent with few countries is not over-zoomed. */
 const MIN_VIEW_WIDTH = 260;
 const RATIO = MAP_SIZE.width / MAP_SIZE.height;
+
+/**
+ * Overseas parts that the map data draws as part of a visited country although they lie on
+ * another continent. They are drawn as plain (unvisited) land, so pointing at them does not
+ * show that country's name. Keyed by ISO numeric code; the test gets the [lng, lat] centre of
+ * each part. France: the data includes French Guiana (South America) in France.
+ */
+const OVERSEAS: Record<string, (lng: number, lat: number) => boolean> = {
+  '250': (lng) => lng < -20,
+};
+
+/** Splits a country into its home part and its overseas part (null when there is none). */
+function splitOverseas(f: Feature): [Feature, Feature | null] {
+  const isOverseas = OVERSEAS[String(f.id)];
+  if (!isOverseas || f.geometry?.type !== 'MultiPolygon') return [f, null];
+  const home: Position[][][] = [];
+  const away: Position[][][] = [];
+  for (const poly of f.geometry.coordinates) {
+    const [lng, lat] = geoCentroid({ type: 'Polygon', coordinates: poly });
+    (isOverseas(lng, lat) ? away : home).push(poly);
+  }
+  if (!away.length || !home.length) return [f, null];
+  const part = (coordinates: Position[][][]): Feature => ({ ...f, geometry: { type: 'MultiPolygon', coordinates } });
+  return [part(home), part(away)];
+}
 
 interface Props {
   view: MapView;
@@ -50,11 +75,16 @@ export default function VisitedMap({ view, active, onActive, nameOf, label }: Pr
     const projection = geoNaturalEarth1().fitSize([MAP_SIZE.width, MAP_SIZE.height], collection);
     const path = geoPath(projection);
     const visitedById = new Map(VISITED_COUNTRIES.map((c) => [c.id, c]));
-    const shapes = features.map((f) => {
-      const country = visitedById.get(String(f.id));
-      return { id: String(f.id), d: path(f) ?? '', country, small: !!country && path.area(f) < SMALL_AREA };
+    const shapes = features.flatMap((f, i) => {
+      const id = String(f.id);
+      const country = visitedById.get(id);
+      const [home, away] = country ? splitOverseas(f) : [f, null];
+      // Index-based keys: a few features in the data (Kosovo, N. Cyprus, Somaliland) have no id.
+      const out = [{ key: `c${i}`, id, d: path(home) ?? '', country, small: !!country && path.area(home) < SMALL_AREA }];
+      if (away) out.push({ key: `c${i}-overseas`, id, d: path(away) ?? '', country: undefined, small: false });
+      return out;
     });
-    const drawn = new Map(shapes.map((s) => [s.id, s]));
+    const drawn = new Map(shapes.filter((s) => s.country).map((s) => [s.id, s]));
     const points = new Map(VISITED_COUNTRIES.map((c) => [c.code, projection(c.at) ?? [0, 0]]));
     // Countries too small for the map data (Monaco, Malta, ...) or to hover comfortably get a dot.
     const dots = VISITED_COUNTRIES.filter((c) => !drawn.has(c.id) || drawn.get(c.id)?.small);
@@ -110,7 +140,7 @@ export default function VisitedMap({ view, active, onActive, nameOf, label }: Pr
         {map.shapes.map((s) =>
           s.country ? (
             <path
-              key={s.id}
+              key={s.key}
               d={s.d}
               className={`cursor-pointer stroke-white transition-colors duration-200 ${active === s.country.code ? 'fill-sunset' : 'fill-coral'}`}
               strokeWidth={0.75}
@@ -120,7 +150,7 @@ export default function VisitedMap({ view, active, onActive, nameOf, label }: Pr
               onClick={select(s.country.code)}
             />
           ) : (
-            <path key={s.id} d={s.d} className="fill-plum/10 stroke-white" strokeWidth={0.5} vectorEffect="non-scaling-stroke" />
+            <path key={s.key} d={s.d} className="fill-plum/10 stroke-white" strokeWidth={0.5} vectorEffect="non-scaling-stroke" />
           ),
         )}
         {map.dots.map((c) => {

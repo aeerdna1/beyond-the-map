@@ -142,7 +142,6 @@ const ro: Dict = {
       sunsets: 'apusuri privite',
     },
     beenTitle: 'Unde am fost',
-    beenIntro: 'Treci cu mouse-ul peste o țară (sau atinge-o) ca să-i vezi numele ori apropie harta de un continent.',
     mapWorld: 'Toată lumea',
     mapLabel: (n: number) => `Harta lumii, cu cele ${n} țări pe care le-am vizitat evidențiate`,
     continents: {
