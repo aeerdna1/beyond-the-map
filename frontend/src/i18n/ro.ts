@@ -128,9 +128,13 @@ const ro: Dict = {
     kicker: 'Despre mine',
     titleStart: '35+ țări mai târziu, ',
     titleEm: 'aceasta este povestea mea',
+    intro:
+      'După mai bine de 35 de țări străbătute, am adunat în suflet locuri, întâlniri și comori ascunse care mi-au schimbat felul de a privi lumea. Acum vreau să împărtășesc cu tine toate aceste povești, pentru ca următoarea ta călătorie să nu fie doar o destinație, ci o experiență creată special pentru tine.',
     story:
-      'Totul a început cu un rucsac și un zbor ieftin. S-a transformat într-o viață de drumeții la răsărit, piețe de noapte, plimbări pe ghețari și conversații cu străini care au devenit prieteni. Acum vreau să te ajut să construiești o călătorie care te reprezintă.',
-    cta: 'Hai să o planificăm pe a ta',
+      'Totul a început cu un rucsac, un bilet de avion ieftin și dorința de a descoperi mai mult. A devenit o viață țesută din răsărituri întâmpinate pe poteci de munte, aroma piețelor de noapte, pași purtați peste ghețari, plaje tropicale și conversații cu necunoscuți care, între timp, mi-au devenit prieteni. Astăzi, vreau să te ajut să-ți construiești propria aventură, una care să-ți reflecte ritmul, curiozitatea și felul unic de a vedea lumea.',
+    quoteLabel: 'Citatul meu preferat',
+    quote: 'Iubesc să călătoresc, pentru că spulberă iluzia că viața ta actuală este singura posibilă.',
+    cta: 'Hai să-ți planificăm călătoria',
     stats: {
       countries: 'țări',
       destinations: 'destinații pe acest site',

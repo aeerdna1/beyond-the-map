@@ -47,12 +47,12 @@ export default function About() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <p className="font-medium uppercase tracking-widest text-coral">{a.kicker}</p>
           <h1 className="mt-2 text-5xl font-bold leading-tight">{a.titleStart}<em className="text-sunset">{a.titleEm}</em></h1>
-          {/* Same intro paragraph as the home page teaser. */}
-          <p className="mt-6 text-lg leading-relaxed text-plum/80">{t.home.aboutText}</p>
-          <p className="mt-4 text-lg leading-relaxed text-plum/80">
-            {/* TODO: personal story - first trip, favourite moment, why you started planning trips for others. */}
-            {a.story}
-          </p>
+          <p className="mt-6 text-lg leading-relaxed text-plum/80">{a.intro}</p>
+          <p className="mt-4 text-lg leading-relaxed text-plum/80">{a.story}</p>
+          <figure className="mt-8 border-l-4 border-sunset pl-5">
+            <figcaption className="text-sm font-semibold uppercase tracking-wider text-coral">{a.quoteLabel}</figcaption>
+            <blockquote className="mt-2 font-serif text-2xl italic leading-snug text-plum">“{a.quote}”</blockquote>
+          </figure>
           <Link to="/plan-my-trip" className="btn-primary mt-8">{a.cta}</Link>
         </motion.div>
         <div className="grid grid-cols-2 gap-4">

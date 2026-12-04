@@ -129,9 +129,13 @@ const en = {
     kicker: 'About me',
     titleStart: '35+ countries later, ',
     titleEm: 'this is my story',
+    intro:
+      'After traveling through more than 35 countries, I have gathered a collection of places, encounters, and hidden treasures that forever changed the way I see the world. Now, I want to share those stories with you, so your next journey feels like more than a destination. I want it to feel as if it were created especially for you.',
     story:
-      'It started with one backpack and a cheap flight. It turned into a life of sunrise hikes, night markets, glacier walks and conversations with strangers who became friends. Now I want to help you craft a trip that feels like you.',
-    cta: "Let's plan yours",
+      'It all began with a backpack, a cheap flight, and the desire to discover what lay beyond the horizon. It grew into a life woven from sunrise hikes, the aromas of night markets, footsteps across glaciers, tropical beaches and conversations with strangers who eventually became friends. Today, I want to help you create an adventure of your own, one that reflects your rhythm, your curiosity, and your unique way of experiencing the world.',
+    quoteLabel: 'My favourite quote',
+    quote: 'I love travelling because it breaks the illusion that your current life is the only possible one.',
+    cta: "Let's plan your trip",
     stats: {
       countries: 'countries',
       destinations: 'destinations on this site',
