@@ -14,7 +14,6 @@ export default function PlanTrip() {
     { icon: '💬', label: 'WhatsApp', value: pt.chat, href: CONTACT.whatsapp, external: true },
     { icon: '📞', label: pt.phone, value: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s/g, '')}` },
     { icon: '✉️', label: pt.email, value: CONTACT.email, href: `mailto:${CONTACT.email}` },
-    { icon: '📸', label: 'Instagram', value: CONTACT.instagramHandle, href: CONTACT.instagram, external: true },
   ];
 
   return (

@@ -4,10 +4,12 @@ import PageHero from '../components/PageHero';
 import { Loading, NotFoundBlock } from '../components/Status';
 import { useDestination, useTitle } from '../hooks/useData';
 import { travelConditionsUrl } from '../data/travelConditions';
-import { useT } from '../i18n';
+import { currencyName, localCurrency } from '../data/currencies';
+import { useLang, useT } from '../i18n';
 
 export default function Country() {
   const { country: c } = useT();
+  const { lang } = useLang();
   const { slug = '' } = useParams();
   const { data: d, isLoading, isError } = useDestination(slug);
   useTitle(d?.name);
@@ -15,6 +17,8 @@ export default function Country() {
   if (isLoading) return <Loading />;
   if (isError || !d) return <NotFoundBlock what="destination" />;
   const maeUrl = travelConditionsUrl(d.slug);
+  const currency = localCurrency(d.slug);
+  const curName = currency ? currencyName(currency, lang) : '';
 
   return (
     <>
@@ -24,9 +28,20 @@ export default function Country() {
 
       <section className="container-page grid gap-8 py-14 md:grid-cols-[2fr_1fr]">
         <p className="text-lg leading-relaxed text-plum/80">{d.description}</p>
-        <div className="card h-fit bg-amber-soft p-6 shadow-none">
-          <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.bestTime}</p>
-          <p className="mt-2 font-medium text-plum">{d.bestTimeToVisit}</p>
+        <aside className="flex h-fit flex-col gap-4">
+          <div className="card bg-amber-soft p-6 shadow-none">
+            <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.bestTime}</p>
+            <p className="mt-2 font-medium text-plum">{d.bestTimeToVisit}</p>
+          </div>
+          {currency && (
+            <div className="card bg-amber-soft p-6 shadow-none">
+              <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.currency}</p>
+              <p className="mt-2 font-medium text-plum">
+                {curName.charAt(0).toUpperCase() + curName.slice(1)}{' '}
+                <span className="text-plum/70">({currency.code} · {currency.symbol})</span>
+              </p>
+            </div>
+          )}
           {maeUrl && (
             <a
               href={maeUrl}
@@ -34,12 +49,12 @@ export default function Country() {
               rel="noopener noreferrer"
               title={c.travelConditionsHint(d.name)}
               aria-label={c.travelConditionsHint(d.name)}
-              className="btn-primary mt-5 w-full justify-center text-center text-sm"
+              className="btn-primary w-full text-center text-sm"
             >
               🇷🇴 {c.travelConditions} ↗
             </a>
           )}
-        </div>
+        </aside>
       </section>
 
       <section className="container-page pb-20">

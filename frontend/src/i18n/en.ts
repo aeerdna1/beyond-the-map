@@ -105,6 +105,7 @@ const en = {
   country: {
     back: '← All destinations',
     bestTime: '☀️ Best time to visit',
+    currency: '💰 Local currency',
     placesIn: (name: string) => `Places I love in ${name}`,
     comingSoon: 'Coming soon',
     top5: 'Top 5 things to do →',

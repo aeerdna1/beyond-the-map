@@ -131,17 +131,18 @@ Railway dashboard), never in the repository. To generate one: `openssl rand -bas
 | `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated; set to your Vercel/Netlify URL |
 | `MAIL_ENABLED` | `false` | `true` to actually send |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | | Brevo / SendGrid / Gmail SMTP |
-| `MAIL_FROM`, `MAIL_NOTIFY_TO` | `andreea.barbulescu@yahoo.com` | Sender, and where new requests are sent. `MAIL_FROM` must be an address your SMTP provider is allowed to send as (see below) |
+| `MAIL_FROM`, `MAIL_NOTIFY_TO` | `beyondthemap.itinerary@gmail.com` | Sender, and where new requests are sent. `MAIL_FROM` must be an address your SMTP provider is allowed to send as (see below) |
 | `ADMIN_USER`, `ADMIN_PASSWORD` | `admin` / `change-me` | **Required in production**: 12+ characters, not the default, or the API will not start |
 | `INQUIRY_RATE_LIMIT` | `5` | Requests per IP per hour |
 
 Frontend: `VITE_API_URL` (API base URL in production), `VITE_USE_LOCAL_DATA=true` (static demo, never calls the API).
 
-> **Sender address and Yahoo.** Yahoo's DMARC policy is `reject`: mail that says it is *from* a `@yahoo.com`
-> address but is sent through another provider (Brevo, SendGrid, ...) is usually rejected or lands in spam.
-> Either send through Yahoo's own SMTP (`smtp.mail.yahoo.com`, port 587, with a Yahoo *app password*), or set
+> **Sender address and Gmail.** Mail that says it is *from* a `@gmail.com` address but is sent through another
+> provider (Brevo, SendGrid, ...) fails Gmail's sender checks and is usually rejected or lands in spam.
+> Either send through Gmail's own SMTP (`SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER` = the Gmail
+> address, `SMTP_PASSWORD` = a Google *app password*, which needs 2-Step Verification on the account), or set
 > `MAIL_FROM` to an address on your own domain that you have verified with your SMTP provider. `MAIL_NOTIFY_TO`
-> can stay your Yahoo address. Visitor emails already set `Reply-To`, so replies always reach you.
+> can stay the Gmail address. Visitor emails already set `Reply-To`, so replies always reach you.
 
 ## Deployment: keep the API behind a proxy
 
@@ -171,7 +172,7 @@ interactive hero (typewriter + "Start the journey" plane), filters by region and
 **all 13 destinations** (56 places with fun fact + top 5), the inquiry pipeline, GDPR consent and privacy page.
 
 **Needs your input:**
-- [x] Real **phone / WhatsApp number, email, Instagram** -> `frontend/src/data/index.ts` (`CONTACT`)
+- [x] Real **phone / WhatsApp number and email** -> `frontend/src/data/site.ts` (`CONTACT`)
 - [ ] **Your own photos.** The current ones are Unsplash placeholders and are reused across places -> `frontend/src/data/img.ts`
 - [x] Top 5 + fun facts for every destination (please proofread and add your own experiences)
 - [ ] Your personal story -> `frontend/src/pages/About.tsx` (the visited-countries list and map are done;

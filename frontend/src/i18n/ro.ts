@@ -104,6 +104,7 @@ const ro: Dict = {
   country: {
     back: '← Toate destinațiile',
     bestTime: '☀️ Cea mai bună perioadă de vizitat',
+    currency: '💰 Moneda locală',
     placesIn: (name: string) => `Locuri pe care le iubesc în ${name}`,
     comingSoon: 'În curând',
     top5: 'Top 5 lucruri de făcut →',

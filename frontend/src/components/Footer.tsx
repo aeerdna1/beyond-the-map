@@ -26,7 +26,6 @@ export default function Footer() {
             <li><a className="hover:text-amber" href={`mailto:${CONTACT.email}`}>✉️ {CONTACT.email}</a></li>
             <li><a className="hover:text-amber" href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>📞 {CONTACT.phone}</a></li>
             <li><a className="hover:text-amber" href={CONTACT.whatsapp} target="_blank" rel="noreferrer">💬 WhatsApp</a></li>
-            <li><a className="hover:text-amber" href={CONTACT.instagram} target="_blank" rel="noreferrer">📸 {CONTACT.instagramHandle}</a></li>
           </ul>
         </div>
       </div>

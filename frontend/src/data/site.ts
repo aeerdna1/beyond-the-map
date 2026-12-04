@@ -11,7 +11,5 @@ export const CONTACT = {
   country: 'Romania',
   phone: '+40 726 206 555',
   whatsapp: 'https://wa.me/40726206555',
-  email: 'andreea.barbulescu@yahoo.com',
-  instagram: 'https://instagram.com/aeerdna_1',
-  instagramHandle: '@aeerdna_1',
+  email: 'beyondthemap.itinerary@gmail.com',
 };

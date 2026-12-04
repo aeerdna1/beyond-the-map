@@ -36,9 +36,9 @@ app:
   cors-origins: ${CORS_ORIGINS:http://localhost:5173}
   mail:
     enabled: ${MAIL_ENABLED:false}
-    from: ${MAIL_FROM:andreea.barbulescu@yahoo.com}
+    from: ${MAIL_FROM:beyondthemap.itinerary@gmail.com}
     # Where new trip requests are sent (the owner).
-    notify-to: ${MAIL_NOTIFY_TO:andreea.barbulescu@yahoo.com}
+    notify-to: ${MAIL_NOTIFY_TO:beyondthemap.itinerary@gmail.com}
   admin:
     username: ${ADMIN_USER:admin}
     # Plain value is encoded with BCrypt at startup. "change-me" only works with the dev profile:
