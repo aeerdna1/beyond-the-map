@@ -109,6 +109,9 @@ const en = {
     comingSoon: 'Coming soon',
     top5: 'Top 5 things to do →',
     planTo: (name: string) => `Plan a trip to ${name} ✈`,
+    travelConditions: 'Travel conditions from Romania',
+    travelConditionsHint: (name: string) =>
+      `Official entry requirements for Romanian citizens travelling to ${name} (Romanian Ministry of Foreign Affairs, opens in a new tab)`,
   },
   place: {
     didYouKnow: '💡 Did you know?',

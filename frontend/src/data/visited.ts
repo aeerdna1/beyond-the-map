@@ -50,6 +50,7 @@ export const VISITED_COUNTRIES: VisitedCountry[] = [
   europe('MT', '470', 'Malta', 14.4, 35.9),
   europe('GR', '300', 'Greece', 22, 39.3),
   europe('CY', '196', 'Cyprus', 33.2, 35),
+  europe('RO', '642', 'Romania', 25, 45.9),
   europe('BG', '100', 'Bulgaria', 25.3, 42.7),
   europe('RS', '688', 'Serbia', 20.8, 44.2),
   europe('BA', '070', 'Bosnia and Herzegovina', 17.8, 44.2),

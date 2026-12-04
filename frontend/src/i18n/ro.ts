@@ -108,6 +108,9 @@ const ro: Dict = {
     comingSoon: 'În curând',
     top5: 'Top 5 lucruri de făcut →',
     planTo: (name: string) => `Planifică o călătorie în ${name} ✈`,
+    travelConditions: 'Condiții de călătorie din România',
+    travelConditionsHint: (name: string) =>
+      `Condițiile oficiale de călătorie pentru cetățenii români în ${name} (Ministerul Afacerilor Externe, se deschide într-o filă nouă)`,
   },
   place: {
     didYouKnow: '💡 Știai că?',

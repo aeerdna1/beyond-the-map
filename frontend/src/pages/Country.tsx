@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import PageHero from '../components/PageHero';
 import { Loading, NotFoundBlock } from '../components/Status';
 import { useDestination, useTitle } from '../hooks/useData';
+import { travelConditionsUrl } from '../data/travelConditions';
 import { useT } from '../i18n';
 
 export default function Country() {
@@ -13,6 +14,7 @@ export default function Country() {
 
   if (isLoading) return <Loading />;
   if (isError || !d) return <NotFoundBlock what="destination" />;
+  const maeUrl = travelConditionsUrl(d.slug);
 
   return (
     <>
@@ -25,6 +27,18 @@ export default function Country() {
         <div className="card h-fit bg-amber-soft p-6 shadow-none">
           <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.bestTime}</p>
           <p className="mt-2 font-medium text-plum">{d.bestTimeToVisit}</p>
+          {maeUrl && (
+            <a
+              href={maeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={c.travelConditionsHint(d.name)}
+              aria-label={c.travelConditionsHint(d.name)}
+              className="btn-primary mt-5 w-full justify-center text-center text-sm"
+            >
+              🇷🇴 {c.travelConditions} ↗
+            </a>
+          )}
         </div>
       </section>
 
