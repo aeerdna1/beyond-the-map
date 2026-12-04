@@ -202,28 +202,23 @@ const ro: Dict = {
   },
   privacy: {
     title: 'Politica de confidențialitate',
-    // Update the date in BOTH en.ts and ro.ts whenever the policy text changes.
-    lastUpdated: 'Ultima actualizare: 25 noiembrie 2026',
-    whoTitle: 'Cine sunt',
-    who: (name: string) =>
-      `Acest site, Beyond the Map, este administrat de ${name}, persoană fizică cu domiciliul în România. Sunt operatorul datelor cu caracter personal pe care mi le trimiți prin acest site.`,
-    contactTitle: 'Cum mă poți contacta',
-    email: 'Email',
-    phone: 'Telefon / WhatsApp',
-    contactNote: 'Pentru orice întrebare sau cerere legată de confidențialitate, emailul este cea mai rapidă cale.',
-    collectTitle: 'Ce date colectez',
+    introTitle: 'Despre această politică',
+    intro:
+      'Această politică explică modul în care Beyond the Map colectează și folosește datele cu caracter personal pe care le transmiți prin acest site, precum și drepturile pe care le ai asupra lor.',
+    collectTitle: 'Ce date sunt colectate',
     collect:
-      'Când trimiți formularul „Planifică-mi călătoria”, colectez numele, adresa de email, numărul de telefon (opțional), destinațiile care te interesează, datele călătoriei, numărul de călători, intervalul de buget, stilul de călătorie și mesajul tău.',
+      'Când trimiți formularul „Planifică-mi călătoria”, sunt colectate numele, adresa de email, numărul de telefon (opțional), destinațiile care te interesează, datele călătoriei, numărul de călători, intervalul de buget, stilul de călătorie și mesajul tău.',
     whyTitle: 'De ce',
-    why: 'Doar pentru a răspunde cererii tale și a-ți planifica călătoria (temei legal: consimțământul tău, art. 6 alin. (1) lit. a) din GDPR). Nu îți vând niciodată datele și nu le folosesc pentru marketing fără legătură cu cererea ta. Completarea formularului este voluntară, dar fără datele tale de contact nu îți pot răspunde.',
+    why: 'Doar pentru a răspunde cererii tale și a-ți planifica călătoria (temei legal: consimțământul tău, art. 6 alin. (1) lit. a) din GDPR). Datele tale nu sunt vândute niciodată și nu sunt folosite pentru marketing fără legătură cu cererea ta. Completarea formularului este voluntară, dar fără datele tale de contact nu este posibil să primești un răspuns.',
     howLongTitle: 'Cât timp',
     howLong: 'Cererile de călătorie sunt păstrate cel mult 24 de luni de la ultimul nostru contact, apoi sunt șterse.',
     rightsTitle: 'Drepturile tale',
     rights:
-      'Poți cere oricând să îți vezi, să corectezi sau să ștergi datele ori să îți retragi consimțământul, scriindu-mi la adresa de email de mai sus. Retragerea consimțământului nu afectează prelucrarea făcută înainte de retragere. Poți depune și o plângere la autoritatea națională de protecție a datelor (în România: ANSPDCP, www.dataprotection.ro).',
-    processorsTitle: 'Persoane împuternicite',
-    processors:
-      'Furnizorul de găzduire, furnizorul de trimitere a emailurilor și CDN-ul de imagini - fiecare obligat printr-un acord de prelucrare a datelor.',
+      'Poți cere oricând să îți vezi, să corectezi sau să ștergi datele ori să îți retragi consimțământul. Retragerea consimțământului nu afectează prelucrarea făcută înainte de retragere. Poți depune și o plângere la autoritatea națională de protecție a datelor (în România: ANSPDCP, www.dataprotection.ro).',
+    contactTitle: 'Întrebări și solicitări',
+    contactBefore: 'Pentru orice întrebare legată de confidențialitate sau pentru a-ți exercita drepturile, ia legătura prin pagina ',
+    contactLink: 'Planifică-mi călătoria',
+    contactAfter: '.',
   },
 };
 

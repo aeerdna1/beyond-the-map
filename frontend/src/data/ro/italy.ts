@@ -6,14 +6,13 @@ export const italy: DestinationTranslation = {
   name: 'Italia',
   tagline: 'Vârfuri zimțate în nord, golfulețe turcoaz în sud și istorie la fiecare colț.',
   description:
-    'La dolce vita în toate formele ei: drumeții sub vârfurile roz ale Dolomiților, înot în golfulețele albastre ca în Caraibe ale Sardiniei, orecchiette mâncate pe ulițele vechi din Bari, o plimbare prin 2.000 de ani de istorie la Roma și, desigur, sprijinitul Turnului înclinat din Pisa.',
+    'La dolce vita în toate formele ei: drumeții sub vârfurile roz din Dolomites, înot în golfulețele albastre ca în Caraibe ale Sardiniei, orecchiette mâncate pe ulițele vechi din Bari, o plimbare prin 2.000 de ani de istorie la Roma și, desigur, sprijinitul Turnului înclinat din Pisa.',
   bestTimeToVisit:
-    'Mai - iunie și septembrie - octombrie pentru orașe și litoral (cald, mai puțină aglomerație); sfârșitul lui iunie - septembrie pentru drumeții în Dolomiți; decembrie - martie pentru schi',
+    'Mai - iunie și septembrie - octombrie pentru orașe și litoral (cald, mai puțină aglomerație); sfârșitul lui iunie - septembrie pentru drumeții în Dolomites; decembrie - martie pentru schi',
   places: {
     dolomites: {
-      name: 'Dolomiții',
       description: 'Vârfuri palide de calcar, pajiști alpine și cabane montane cu strudel și mămăligă, în nordul Italiei.',
-      funFact: 'La apus, Dolomiții se colorează adesea în roz și portocaliu - localnicii numesc fenomenul „enrosadira”. Roca conține dolomit, un mineral numit după geologul francez Deodat de Dolomieu.',
+      funFact: 'La apus, munții Dolomites se colorează adesea în roz și portocaliu - localnicii numesc fenomenul „enrosadira”. Roca conține dolomit, un mineral numit după geologul francez Deodat de Dolomieu.',
       activities: {
         1: { title: 'Bucla Tre Cime di Lavaredo', description: 'O drumeție clasică de o jumătate de zi în jurul celor trei vârfuri celebre, cu plecare de la Rifugio Auronzo (drum cu taxă, mergi devreme).' },
         2: { title: 'Lago di Braies la răsărit', description: 'Un lac de smarald sub pereți abrupți - închiriază o barcă de lemn cu vâsle înainte să vină mulțimea.' },
@@ -21,7 +20,7 @@ export const italy: DestinationTranslation = {
         4: { description: 'Cea mai mare pajiște de altitudine din Europa, perfectă pentru plimbări ușoare, ciclism sau schi iarna.' },
         5: { title: 'Prânz la un rifugio', description: 'Cabane montane cu terase însorite, găluște canederli și strudel cu mere, cu priveliște.' },
       },
-      gallery: ['Vârfurile Dolomiților', 'Lac alpin'],
+      gallery: ['Vârfurile din Dolomites', 'Lac alpin'],
     },
     sardinia: {
       name: 'Sardinia',

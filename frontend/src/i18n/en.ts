@@ -203,27 +203,23 @@ const en = {
   },
   privacy: {
     title: 'Privacy policy',
-    // Update the date in BOTH en.ts and ro.ts whenever the policy text changes.
-    lastUpdated: 'Last updated: 25 November 2026',
-    whoTitle: 'Who I am',
-    who: (name: string) =>
-      `This website, Beyond the Map, is run by ${name}, a private individual based in Romania. I am the data controller for the personal data you send through this site.`,
-    contactTitle: 'How to contact me',
-    email: 'Email',
-    phone: 'Phone / WhatsApp',
-    contactNote: 'For any privacy question or request, email is the fastest way to reach me.',
-    collectTitle: 'What I collect',
+    introTitle: 'About this policy',
+    intro:
+      'This policy explains how Beyond the Map collects and uses the personal data you share through this website, and the rights you have over it.',
+    collectTitle: 'What data is collected',
     collect:
-      'When you submit the "Plan my trip" form I collect your name, email, phone number (optional), the destinations you are interested in, travel dates, number of travellers, budget range, travel style and your message.',
+      'When you submit the "Plan my trip" form, the following is collected: your name, email, phone number (optional), the destinations you are interested in, travel dates, number of travellers, budget range, travel style and your message.',
     whyTitle: 'Why',
-    why: 'Only to answer your request and plan your trip (legal basis: your consent, Art. 6(1)(a) GDPR). I never sell your data or use it for unrelated marketing. Filling in the form is voluntary, but without your contact details I cannot reply to you.',
+    why: 'Only to answer your request and plan your trip (legal basis: your consent, Art. 6(1)(a) GDPR). Your data is never sold or used for unrelated marketing. Filling in the form is voluntary, but without your contact details it is not possible to reply to you.',
     howLongTitle: 'How long',
     howLong: 'Trip requests are kept for up to 24 months after our last contact, then deleted.',
     rightsTitle: 'Your rights',
     rights:
-      'You can ask to see, correct or delete your data, or withdraw your consent at any time, by writing to the email address above. Withdrawing consent does not affect anything done before you withdrew it. You can also complain to your national data protection authority (in Romania: ANSPDCP, www.dataprotection.ro).',
-    processorsTitle: 'Processors',
-    processors: 'Hosting provider, email delivery provider and image CDN - each bound by a data processing agreement.',
+      'You can ask to see, correct or delete your data, or withdraw your consent at any time. Withdrawing consent does not affect anything done before you withdrew it. You can also complain to your national data protection authority (in Romania: ANSPDCP, www.dataprotection.ro).',
+    contactTitle: 'Questions and requests',
+    contactBefore: 'For any privacy question, or to exercise your rights, get in touch through the ',
+    contactLink: 'Plan my trip',
+    contactAfter: ' page.',
   },
 };
 
