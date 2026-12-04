@@ -98,7 +98,7 @@ const en = {
   destinations: {
     kicker: 'Explore',
     title: 'Destinations',
-    intro: "Countries, islands and regions I have explored - each with the places I'd send my best friend to.",
+    intro: 'Discover countries, islands, and regions filled with inspiring places, hidden gems, and ideas for your next adventure.',
     all: 'All',
     noMatch: 'No destinations match these filters yet - try another combination.',
   },

@@ -97,7 +97,7 @@ const ro: Dict = {
   destinations: {
     kicker: 'Explorează',
     title: 'Destinații',
-    intro: 'Țări, insule și regiuni pe care le-am explorat - fiecare cu locurile în care mi-aș trimite cea mai bună prietenă.',
+    intro: 'Descoperă țări, insule și regiuni pline de locuri care te inspiră, comori ascunse și idei pentru următoarea ta aventură.',
     all: 'Toate',
     noMatch: 'Nicio destinație nu se potrivește încă acestor filtre - încearcă o altă combinație.',
   },
