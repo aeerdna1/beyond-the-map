@@ -41,6 +41,7 @@ export const VISITED_COUNTRIES: VisitedCountry[] = [
   europe('IT', '380', 'Italy', 12.5, 42.8),
   europe('GB', '826', 'United Kingdom', -2, 53.5),
   europe('ES', '724', 'Spain', -3.7, 40.2),
+  europe('PT', '620', 'Portugal', -8.2, 39.6),
   europe('FR', '250', 'France', 2.4, 46.6),
   europe('DE', '276', 'Germany', 10.4, 51.1),
   europe('NL', '528', 'Netherlands', 5.3, 52.2),

@@ -27,6 +27,8 @@ const CURRENCIES: Record<string, LocalCurrency> = {
   norway: { code: 'NOK', name: 'Norwegian krone', symbol: 'kr' },
   argentina: { code: 'ARS', name: 'Argentine peso', symbol: '$' },
   chile: { code: 'CLP', name: 'Chilean peso', symbol: '$' },
+  france: { code: 'EUR', name: 'Euro', symbol: '€' },
+  portugal: { code: 'EUR', name: 'Euro', symbol: '€' },
 };
 
 /** Local currency of a destination, or undefined when none is known. */

@@ -12,6 +12,8 @@ import { italy } from './italy';
 import { norway } from './norway';
 import { argentina } from './argentina';
 import { chile } from './chile';
+import { france } from './france';
+import { portugal } from './portugal';
 
 /**
  * Romanian destination content, keyed by destination slug. A destination that is not listed
@@ -33,4 +35,6 @@ export const ro: Record<string, DestinationTranslation> = {
   norway,
   argentina,
   chile,
+  france,
+  portugal,
 };
