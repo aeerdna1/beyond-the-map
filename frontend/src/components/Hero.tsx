@@ -69,6 +69,7 @@ export default function Hero() {
             <Typewriter key={lang} words={t.hero.words} />
           </p>
           <p className="mt-3 text-lg text-plum/70">{t.hero.together}</p>
+          <p className="mt-2 text-lg font-semibold text-sunset">{t.hero.sayYes}</p>
           <div className="mt-9 flex flex-wrap gap-4">
             <motion.button
               onClick={start}

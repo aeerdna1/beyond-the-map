@@ -53,11 +53,11 @@ cd frontend && npm run dev
 frontend/
   src/
     components/   Navbar, Footer, Hero (typewriter + plane), DestinationCard, Top5List, Gallery, ContactForm ...
-    pages/        Home, Destinations, Country, Place, About, PlanTrip, Privacy, NotFound
+    pages/        Home, Destinations, Country, Place, About, PlanTrip, Privacy, Admin, NotFound
     data/         Seed content: one file per destination (japan.ts, italy.ts, ...), others.ts (display order), img.ts (photo IDs)
       ro/         Romanian destination content (only what differs from English), translations.ts merges it
     i18n/         Interface text: en.ts, ro.ts, language switch
-    api/          API client with local-data fallback
+    api/          API client with local-data fallback; admin.ts is the admin API client (used only by /admin)
   scripts/generate-seed-sql.mjs   -> writes backend V2__seed_destinations.sql and R__seed_translations.sql from src/data
 backend/
   src/main/java/com/beyondthemap/
@@ -123,6 +123,25 @@ local `dev` profile. **In any other environment the API refuses to start** unles
 least 12 characters and is not `change-me`. Set it in your hosting provider's environment variables (Render /
 Railway dashboard), never in the repository. To generate one: `openssl rand -base64 24`.
 
+## Admin page (trip requests)
+
+Open **`/admin`** on the site (for example http://localhost:5173/admin). It is not linked from the menu, and it
+asks search engines not to index it. Log in with `ADMIN_USER` / `ADMIN_PASSWORD` (locally with the `dev`
+profile: `admin` / `change-me`).
+
+- Lists the "Plan my trip" requests, newest first, 20 per page, with a filter by status.
+- Each request shows contact details (email and phone are clickable), destinations, dates, travellers,
+  budget, travel style, the message, and the language the visitor used (reply in that language).
+- Change the status (New / Contacted / Booked / Closed) or delete a request permanently (GDPR erasure).
+- The password is kept only in the open tab's memory: reloading or closing the tab logs you out.
+
+The page needs the backend: it shows "Could not reach the server" when the API is not running.
+Destination content and translations are still edited in `frontend/src/data/` (see "Editing content").
+
+> If the site and the API are on **different domains** (`VITE_API_URL` set), a wrong password may make the
+> browser show its own login box as well. To avoid that, add `"X-Requested-With"` to the allowed CORS headers in
+> `SecurityConfig.corsConfigurationSource()`. With the Vite proxy or a same-domain deploy this does not happen.
+
 ## Configuration (backend env vars)
 
 | Variable | Default | Notes |
@@ -178,12 +197,13 @@ interactive hero (typewriter + "Start the journey" plane), filters by region and
 - [ ] Your personal story -> `frontend/src/pages/About.tsx` (the visited-countries list and map are done;
       to add a country, add a row in `frontend/src/data/visited.ts`)
 - [ ] Have the privacy policy reviewed by someone qualified -> `frontend/src/pages/Privacy.tsx`
-      (bump `LAST_UPDATED` whenever you change it)
 - [ ] Domain name, hosting choice, SMTP provider
 - [x] Romanian destination content for all 16 destinations (please proofread)
       -> `frontend/src/data/ro/` (see "Translating destination content")
 - [x] 3D destination globe on the home page and interactive visited-countries map on About
       (d3-geo + world-atlas, loaded on demand so the first page load stays small)
+- [x] Admin page for trip requests -> `/admin` (see "Admin page")
 
-**Not built yet (from the roadmap):** admin UI (the admin API exists),
-testimonials, blog, newsletter, Cloudinary image pipeline, SEO sitemap, analytics.
+**Not built yet (from the roadmap):** editing destination content and translations in the admin page
+(content is edited in `frontend/src/data/` for now), testimonials, blog, newsletter, Cloudinary image pipeline,
+SEO sitemap, analytics.

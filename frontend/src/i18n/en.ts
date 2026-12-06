@@ -30,7 +30,6 @@ const en = {
     explore: 'Explore',
     privacy: 'Privacy policy',
     sayHello: 'Say hello',
-    photos: 'Placeholder photos from Unsplash',
   },
   common: { close: 'Close', back: 'Back' },
   regions: {
@@ -48,6 +47,7 @@ const en = {
     question: 'Do you want to see…',
     words: ['Tokyo?', 'the Sahara?', 'the Northern Lights?', "Bali's rice terraces?", 'the fjords?', 'the Pyramids?'],
     together: "Let's start this journey together.",
+    sayYes: 'Say yes to a life-changing adventure.',
     start: 'Start the journey',
     plan: 'Plan my trip',
     captions: { kyoto: 'Kyoto', iceland: 'Iceland', chefchaouen: 'Chefchaouen' },

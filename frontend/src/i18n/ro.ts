@@ -29,7 +29,6 @@ const ro: Dict = {
     explore: 'Explorează',
     privacy: 'Politica de confidențialitate',
     sayHello: 'Scrie-mi',
-    photos: 'Fotografii provizorii de pe Unsplash',
   },
   common: { close: 'Închide', back: 'Înapoi' },
   regions: {
@@ -47,6 +46,7 @@ const ro: Dict = {
     question: 'Vrei să vezi…',
     words: ['Tokyo?', 'Sahara?', 'aurora boreală?', 'orezăriile din Bali?', 'fiordurile?', 'piramidele?'],
     together: 'Hai să pornim împreună în această călătorie.',
+    sayYes: 'Spune da unei aventuri care îți va schimba viața.',
     start: 'Începe călătoria',
     plan: 'Planifică-mi călătoria',
     captions: { kyoto: 'Kyoto', iceland: 'Islanda', chefchaouen: 'Chefchaouen' },

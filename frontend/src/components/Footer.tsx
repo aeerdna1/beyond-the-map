@@ -30,7 +30,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/50">
-        © {new Date().getFullYear()} {t.meta.siteName} · {t.footer.photos}
+        © {new Date().getFullYear()} {t.meta.siteName}
       </div>
     </footer>
   );

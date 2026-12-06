@@ -17,6 +17,8 @@ const About = lazy(() => import('./pages/About'));
 const PlanTrip = lazy(() => import('./pages/PlanTrip'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+// Not linked from the site. Its own file, so visitors never download the admin code.
+const Admin = lazy(() => import('./pages/Admin'));
 
 // Start downloading the home page together with the main bundle instead of after it.
 void loadHome();
@@ -86,6 +88,7 @@ export default function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/plan-my-trip" element={<PlanTrip />} />
                 <Route path="/privacy" element={<Privacy />} />
+                <Route path="/admin" element={<Admin />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
