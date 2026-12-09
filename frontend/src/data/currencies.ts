@@ -30,6 +30,8 @@ const CURRENCIES: Record<string, LocalCurrency> = {
   france: { code: 'EUR', name: 'Euro', symbol: '€' },
   portugal: { code: 'EUR', name: 'Euro', symbol: '€' },
   switzerland: { code: 'CHF', name: 'Swiss franc', symbol: 'CHF' },
+  israel: { code: 'ILS', name: 'Israeli new shekel', symbol: '₪' },
+  usa: { code: 'USD', name: 'US dollar', symbol: '$' },
 };
 
 /** Local currency of a destination, or undefined when none is known. */

@@ -26,6 +26,8 @@ const MAE_IDS: Record<string, number> = {
   france: 3698,
   portugal: 3736,
   switzerland: 3692,
+  israel: 3710,
+  usa: 3749,
 };
 
 /** MAE travel-conditions URL for a destination, or undefined when none is known. */

@@ -188,7 +188,7 @@ cd frontend && npm run build  # type-check + production build
 
 **Done:** all pages, responsive layout (mobile hamburger menu, 1/2/3-column grids), coral/sunset/amber design system,
 interactive hero (typewriter + "Start the journey" plane), filters by region and vibe, complete content for
-**all 16 destinations** (73 places with fun fact + top 5), the inquiry pipeline, GDPR consent and privacy page.
+**all 18 destinations** (83 places with fun fact + top 5), the inquiry pipeline, GDPR consent and privacy page.
 
 **Needs your input:**
 - [x] Real **phone / WhatsApp number and email** -> `frontend/src/data/site.ts` (`CONTACT`)
@@ -198,7 +198,7 @@ interactive hero (typewriter + "Start the journey" plane), filters by region and
       to add a country, add a row in `frontend/src/data/visited.ts`)
 - [ ] Have the privacy policy reviewed by someone qualified -> `frontend/src/pages/Privacy.tsx`
 - [ ] Domain name, hosting choice, SMTP provider
-- [x] Romanian destination content for all 16 destinations (please proofread)
+- [x] Romanian destination content for all 18 destinations (please proofread)
       -> `frontend/src/data/ro/` (see "Translating destination content")
 - [x] 3D destination globe on the home page and interactive visited-countries map on About
       (d3-geo + world-atlas, loaded on demand so the first page load stays small)

@@ -12,11 +12,13 @@ import { chile } from './chile';
 import { france } from './france';
 import { portugal } from './portugal';
 import { switzerland } from './switzerland';
+import { israel } from './israel';
+import { usa } from './usa';
 
 // Every destination now has its own file with full content (same shape as japan.ts).
 // This list only fixes the display order after Japan, Iceland and Morocco.
 // To add a new destination: create src/data/<slug>.ts, add it here, then run `npm run seed:sql`.
 export const others: Destination[] = [
   thailand, bali, malaysia, singapore, hawaii, egypt, italy, norway, argentina, chile, france, portugal,
-  switzerland,
+  switzerland, israel, usa,
 ];

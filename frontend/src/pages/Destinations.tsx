@@ -6,7 +6,7 @@ import { useDestinations, useTitle } from '../hooks/useData';
 import type { Region, Vibe } from '../types';
 import { useT } from '../i18n';
 
-const REGIONS: Region[] = ['Asia', 'Europe', 'Africa', 'South America', 'Islands'];
+const REGIONS: Region[] = ['Asia', 'Europe', 'Africa', 'North America', 'South America', 'Islands'];
 const VIBES: Vibe[] = ['Beach', 'Nature', 'Culture'];
 
 export default function Destinations() {

@@ -36,6 +36,7 @@ const en = {
     Asia: 'Asia',
     Europe: 'Europe',
     Africa: 'Africa',
+    'North America': 'North America',
     'South America': 'South America',
     Islands: 'Islands',
   } as Record<Region, string>,

@@ -35,6 +35,7 @@ const ro: Dict = {
     Asia: 'Asia',
     Europe: 'Europa',
     Africa: 'Africa',
+    'North America': 'America de Nord',
     'South America': 'America de Sud',
     Islands: 'Insule',
   },
