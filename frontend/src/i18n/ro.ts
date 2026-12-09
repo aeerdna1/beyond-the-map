@@ -188,8 +188,8 @@ const ro: Dict = {
     sending: 'Se trimite…',
     submit: 'Trimite cererea de călătorie ✈',
     sendError: 'Ne pare rău, formularul nu a putut fi trimis acum. Te rog să-mi scrii pe WhatsApp sau pe email.',
-    thanksTitle: 'Mulțumesc!',
-    thanksText: 'Îți răspund în 24 de ore. O confirmare este deja în drum spre căsuța ta de email.',
+    thanksTitle: 'Călătoria ta a început deja. ✨',
+    thanksText: 'Mulțumesc că mi-ai împărtășit visul tău. Îți scriu în cel mult 24 de ore, ca să începem să-l transformăm într-o călătorie care te reprezintă. O confirmare este deja în drum spre căsuța ta de email.',
     errors: {
       name: 'Te rog să-mi spui cum te numești',
       email: 'Adresa de email nu pare corectă',

@@ -24,15 +24,23 @@ class MailServiceTest {
     @Test
     void englishVisitorGetsEnglishConfirmation() {
         MailService.Mail m = MailService.visitorConfirmation(inquiry(TripInquiry.Lang.EN));
-        assertThat(m.subject()).isEqualTo("Thank you! Your journey starts here");
-        assertThat(m.body()).startsWith("Hi Ana,").contains("within 24h");
+        assertThat(m.subject()).isEqualTo("Your journey has already begun ✨");
+        assertThat(m.body()).startsWith("Hi Ana,")
+                .contains("Your journey has already begun. ✨")
+                .contains("Thank you for sharing your dream with me.")
+                .contains("within 24 hours")
+                .contains("a trip that feels like you.")
+                .contains("With love,\nBeyond the Map");
     }
 
     @Test
     void romanianVisitorGetsRomanianConfirmation() {
         MailService.Mail m = MailService.visitorConfirmation(inquiry(TripInquiry.Lang.RO));
-        assertThat(m.subject()).isEqualTo("Mulțumesc! Călătoria ta începe aici");
-        assertThat(m.body()).startsWith("Bună, Ana,").contains("în 24 de ore");
+        assertThat(m.subject()).isEqualTo("Călătoria ta a început deja ✨");
+        assertThat(m.body()).startsWith("Bună, Ana,")
+                .contains("Călătoria ta a început deja. ✨")
+                .contains("în cel mult 24 de ore")
+                .contains("Cu drag,\nBeyond the Map");
     }
 
     @Test

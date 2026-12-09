@@ -156,6 +156,47 @@ Destination content and translations are still edited in `frontend/src/data/` (s
 
 Frontend: `VITE_API_URL` (API base URL in production), `VITE_USE_LOCAL_DATA=true` (static demo, never calls the API).
 
+### Turning on real emails (Plan my trip form)
+
+Every "Plan my trip" request is saved and sends two emails:
+
+1. **To you** (`MAIL_NOTIFY_TO`): all the details of the request. Press *Reply* to answer the visitor directly.
+2. **To the visitor** (the address they typed in the form), automatically, in the language they used on the site:
+
+   > Your journey has already begun. ✨
+   >
+   > Thank you for sharing your dream with me. I'll be in touch within 24 hours to start turning it into a trip
+   > that feels like you.
+   >
+   > With love,
+   > Beyond the Map
+
+   If they reply to it, the reply comes to you. The text is in `MailService.visitorConfirmation()`
+   (English and Romanian).
+
+Sending is **off by default** (emails are only written to the log). To send real emails with the Gmail account:
+
+1. On the Google account `beyondthemap.itinerary@gmail.com`, turn on 2-Step Verification, then create an
+   *app password* at https://myaccount.google.com/apppasswords (16 characters).
+2. Set these environment variables on the backend (hosting dashboard, or your shell when running locally):
+
+   ```
+   MAIL_ENABLED=true
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=587
+   SMTP_USER=beyondthemap.itinerary@gmail.com
+   SMTP_PASSWORD=<the 16-character app password>
+   MAIL_FROM=beyondthemap.itinerary@gmail.com
+   MAIL_NOTIFY_TO=beyondthemap.itinerary@gmail.com
+   ```
+
+3. Restart the backend and send a test request from the site with your own email address. Both emails
+   should arrive within a minute (check spam the first time). If not, the backend log says why
+   (`Could not send mail to ...`).
+
+Never put the app password in the repository. To try it locally without sending anything real, use
+`docker compose up`: every email lands in the Mailpit inbox at http://localhost:8025.
+
 > **Sender address and Gmail.** Mail that says it is *from* a `@gmail.com` address but is sent through another
 > provider (Brevo, SendGrid, ...) fails Gmail's sender checks and is usually rejected or lands in spam.
 > Either send through Gmail's own SMTP (`SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER` = the Gmail

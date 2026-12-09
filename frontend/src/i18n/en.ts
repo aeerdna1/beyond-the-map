@@ -189,8 +189,8 @@ const en = {
     sending: 'Sending…',
     submit: 'Send my trip request ✈',
     sendError: 'Sorry, the form could not be sent right now. Please message me on WhatsApp or by email instead.',
-    thanksTitle: 'Thank you!',
-    thanksText: "I'll get back to you within 24h. A confirmation is on its way to your inbox.",
+    thanksTitle: 'Your journey has already begun. ✨',
+    thanksText: "Thank you for sharing your dream with me. I'll be in touch within 24 hours to start turning it into a trip that feels like you. A confirmation is on its way to your inbox.",
     errors: {
       name: 'Please tell me your name',
       email: 'That email does not look right',

@@ -66,30 +66,37 @@ public class MailService {
                         i.getTravelStyle(), orDash(i.getMessage())));
     }
 
-    /** Confirmation to the visitor, in the language they used on the site. */
+    /**
+     * Automatic confirmation to the visitor, in the language they used on the site.
+     * Sent to the address they typed in the form; replies go to the owner (notify-to).
+     */
     static Mail visitorConfirmation(TripInquiry i) {
         if (i.getLang() == TripInquiry.Lang.RO) {
             return new Mail(
-                    "Mulțumesc! Călătoria ta începe aici",
+                    "Călătoria ta a început deja ✨",
                     """
                     Bună, %s,
 
-                    Mulțumesc pentru cererea ta de călătorie! Îți răspund în 24 de ore cu idei
-                    și pașii următori.
+                    Călătoria ta a început deja. ✨
 
-                    Pe curând,
+                    Mulțumesc că mi-ai împărtășit visul tău. Îți scriu în cel mult 24 de ore,
+                    ca să începem să-l transformăm într-o călătorie care te reprezintă.
+
+                    Cu drag,
                     Beyond the Map
                     """.formatted(i.getName()));
         }
         return new Mail(
-                "Thank you! Your journey starts here",
+                "Your journey has already begun ✨",
                 """
                 Hi %s,
 
-                Thank you for your trip request! I'll get back to you within 24h with ideas
-                and next steps.
+                Your journey has already begun. ✨
 
-                Talk soon,
+                Thank you for sharing your dream with me. I'll be in touch within 24 hours
+                to start turning it into a trip that feels like you.
+
+                With love,
                 Beyond the Map
                 """.formatted(i.getName()));
     }
