@@ -3,9 +3,11 @@ package com.beyondthemap.controller;
 import com.beyondthemap.dto.DestinationDtos.DestinationDto;
 import com.beyondthemap.dto.InquiryDtos.InquiryView;
 import com.beyondthemap.dto.InquiryDtos.StatusUpdate;
+import com.beyondthemap.dto.TranslationDtos.DestinationTranslationDto;
 import com.beyondthemap.model.TripInquiry;
 import com.beyondthemap.service.DestinationService;
 import com.beyondthemap.service.InquiryService;
+import com.beyondthemap.service.TranslationService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,10 +23,13 @@ public class AdminController {
 
     private final InquiryService inquiries;
     private final DestinationService destinations;
+    private final TranslationService translations;
 
-    public AdminController(InquiryService inquiries, DestinationService destinations) {
+    public AdminController(InquiryService inquiries, DestinationService destinations,
+                           TranslationService translations) {
         this.inquiries = inquiries;
         this.destinations = destinations;
+        this.translations = translations;
     }
 
     // ---- trip requests ----
@@ -59,5 +64,20 @@ public class AdminController {
     public ResponseEntity<Void> deleteDestination(@PathVariable String slug) {
         destinations.delete(slug);
         return ResponseEntity.noContent().build();
+    }
+
+    // ---- translations ----
+
+    /** The stored translation of one destination, in the shape of frontend/src/data/<lang>/<slug>.ts. */
+    @GetMapping("/destinations/{slug}/translations/{lang}")
+    public DestinationTranslationDto getTranslation(@PathVariable String slug, @PathVariable String lang) {
+        return translations.get(slug, TranslationService.translatedLang(lang));
+    }
+
+    /** Replaces the whole translation of one destination; left-out texts show English. */
+    @PutMapping("/destinations/{slug}/translations/{lang}")
+    public DestinationTranslationDto replaceTranslation(@PathVariable String slug, @PathVariable String lang,
+                                                        @RequestBody DestinationTranslationDto body) {
+        return translations.replace(slug, TranslationService.translatedLang(lang), body);
     }
 }

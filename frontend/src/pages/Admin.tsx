@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useDestinations, useTitle } from '../hooks/useData';
+import AdminTranslations from '../components/AdminTranslations';
 import {
   AdminAuthError,
   adminApi,
@@ -10,7 +11,8 @@ import {
   type InquiryView,
 } from '../api/admin';
 
-// Admin screen for the "Plan my trip" requests. Not linked from the site; open /admin.
+// Admin screen: the "Plan my trip" requests and the translated destination texts.
+// Not linked from the site; open /admin.
 // The user name and password are kept in memory only (never in localStorage), so a reload or
 // closing the tab logs out. The text is English only: this page is for the site owner.
 
@@ -73,8 +75,72 @@ export default function Admin() {
 
   return (
     <section className="container-page py-12">
-      {creds ? <Inquiries creds={creds} onLogout={logout} /> : <Login onLogin={setCreds} />}
+      {creds ? <AdminShell creds={creds} onLogout={logout} /> : <Login onLogin={setCreds} />}
     </section>
+  );
+}
+
+// ---- tabs --------------------------------------------------------------------------------
+
+type Tab = 'inquiries' | 'translations';
+
+const TAB_LABEL: Record<Tab, string> = { inquiries: 'Trip requests', translations: 'Translations' };
+
+function AdminShell({ creds, onLogout }: { creds: AdminCredentials; onLogout: () => void }) {
+  const [tab, setTab] = useState<Tab>('inquiries');
+  const [unsaved, setUnsaved] = useState(false);
+
+  // Unsaved translation edits: ask before closing or reloading the tab (which also logs out).
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [unsaved]);
+
+  const leave = (action: () => void) => {
+    if (!unsaved || window.confirm('There are unsaved translation changes. Discard them?')) {
+      setUnsaved(false);
+      action();
+    }
+  };
+
+  // A 401 means the session is gone anyway, so it logs out without asking.
+  const authError = useCallback(() => {
+    setUnsaved(false);
+    onLogout();
+  }, [onLogout]);
+
+  return (
+    <div>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-plum/10 pb-4">
+        <nav className="flex gap-2" aria-label="Admin sections">
+          {(Object.keys(TAB_LABEL) as Tab[]).map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-current={tab === t ? 'page' : undefined}
+              onClick={() => t !== tab && leave(() => setTab(t))}
+              className={`chip ${tab === t ? 'bg-plum text-white' : 'bg-white text-plum shadow-soft hover:bg-amber/20'}`}
+            >
+              {TAB_LABEL[t]}
+            </button>
+          ))}
+        </nav>
+        <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={() => leave(onLogout)}>
+          Log out
+        </button>
+      </div>
+
+      {tab === 'inquiries' ? (
+        <Inquiries creds={creds} onLogout={authError} />
+      ) : (
+        <AdminTranslations creds={creds} onAuthError={authError} onDirtyChange={setUnsaved} />
+      )}
+    </div>
   );
 }
 
@@ -108,7 +174,7 @@ function Login({ onLogin }: { onLogin: (c: AdminCredentials) => void }) {
   return (
     <form onSubmit={submit} className="card mx-auto max-w-sm p-8">
       <h1 className="text-3xl font-bold">Admin</h1>
-      <p className="mt-1 text-sm text-plum/60">Trip requests from the "Plan my trip" form.</p>
+      <p className="mt-1 text-sm text-plum/60">Trip requests and translated destination texts.</p>
       <label className="label mt-6" htmlFor="admin-user">User name</label>
       <input
         id="admin-user"
@@ -192,9 +258,6 @@ function Inquiries({ creds, onLogout }: { creds: AdminCredentials; onLogout: () 
         <div className="flex gap-2">
           <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={refresh} disabled={list.isFetching}>
             {list.isFetching ? 'Refreshing...' : 'Refresh'}
-          </button>
-          <button type="button" className="btn-ghost px-4 py-2 text-sm" onClick={onLogout}>
-            Log out
           </button>
         </div>
       </div>

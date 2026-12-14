@@ -102,6 +102,11 @@ position, the same keys as the translation file), so their translations stay att
 you leave out is deleted together with its translation, and a new one shows English until it is translated.
 A translation still wins over edited English text, so after changing English, update the Romanian text too.
 
+Translations can also be edited on the live site in the admin page (see "Admin page"). Those edits are saved in
+the database only. Because `R__seed_translations.sql` replaces **all** translation rows whenever it changes,
+download the edited file from the admin page, put it in `frontend/src/data/ro/` and commit it before the next
+`npm run seed:sql`. Otherwise the regenerated seed puts the old text back on the next deploy.
+
 ## REST API
 
 | Method | Endpoint | Auth | Purpose |
@@ -114,6 +119,7 @@ A translation still wins over edited English text, so after changing English, up
 | PUT | `/api/admin/inquiries/{id}/status` | admin | `{"status":"CONTACTED"}`: NEW / CONTACTED / BOOKED / CLOSED |
 | DELETE | `/api/admin/inquiries/{id}` | admin | GDPR erasure |
 | PUT / DELETE | `/api/admin/destinations/{slug}` | admin | Create/replace or delete content (English) |
+| GET / PUT | `/api/admin/destinations/{slug}/translations/{lang}` | admin | Read / replace one destination's translation (`lang`: `ro`), same shape as `src/data/ro/<slug>.ts` |
 
 `lang` is optional on the public reads: `ro` returns Romanian where a translation exists, and anything else
 (missing, `en` or unknown) returns English. The response has a `Content-Language` header.
@@ -123,7 +129,7 @@ local `dev` profile. **In any other environment the API refuses to start** unles
 least 12 characters and is not `change-me`. Set it in your hosting provider's environment variables (Render /
 Railway dashboard), never in the repository. To generate one: `openssl rand -base64 24`.
 
-## Admin page (trip requests)
+## Admin page (trip requests and translations)
 
 Open **`/admin`** on the site (for example http://localhost:5173/admin). It is not linked from the menu, and it
 asks search engines not to index it. Log in with `ADMIN_USER` / `ADMIN_PASSWORD` (locally with the `dev`
@@ -135,8 +141,17 @@ profile: `admin` / `change-me`).
 - Change the status (New / Contacted / Booked / Closed) or delete a request permanently (GDPR erasure).
 - The password is kept only in the open tab's memory: reloading or closing the tab logs you out.
 
+**Translations tab.** Pick a destination and a language. Every text of the destination, its places, their
+top 5 and the gallery captions has a field, with the English text under it. An empty field shows English on the
+site. **Save** replaces the stored translation of that destination right away (public pages are cached for up to
+10 minutes). The server rejects the save, and lists the problems, if a text is too long for its column. The page
+warns before switching destination, switching tab or logging out with unsaved changes.
+**Download ro/&lt;slug&gt;.ts** gives the same text as a translation file. Commit it so the edit survives the next
+`npm run seed:sql` (see "Translating destination content"). A new destination file also has to be added to
+`frontend/src/data/ro/index.ts`.
+
 The page needs the backend: it shows "Could not reach the server" when the API is not running.
-Destination content and translations are still edited in `frontend/src/data/` (see "Editing content").
+English destination content is still edited in `frontend/src/data/` or through the admin API (see "Editing content").
 
 > If the site and the API are on **different domains** (`VITE_API_URL` set), a wrong password may make the
 > browser show its own login box as well. To avoid that, add `"X-Requested-With"` to the allowed CORS headers in
@@ -221,7 +236,7 @@ Requests from any other address are limited by their real connection IP.
 ## Tests
 
 ```bash
-cd backend && mvn test      # 27 tests: content API (EN/RO), admin edits keep translations, validation, consent, honeypot, admin auth + password guard, mail, rate limiter, client-IP spoofing
+cd backend && mvn test      # 31 tests: content API (EN/RO), admin edits keep translations, admin translation editing, validation, consent, honeypot, admin auth + password guard, mail, rate limiter, client-IP spoofing
 cd frontend && npm run build  # type-check + production build
 ```
 
@@ -244,7 +259,8 @@ interactive hero (typewriter + "Start the journey" plane), filters by region and
 - [x] 3D destination globe on the home page and interactive visited-countries map on About
       (d3-geo + world-atlas, loaded on demand so the first page load stays small)
 - [x] Admin page for trip requests -> `/admin` (see "Admin page")
+- [x] Editing translations in the admin page -> `/admin`, "Translations" tab
 
-**Not built yet (from the roadmap):** editing destination content and translations in the admin page
-(content is edited in `frontend/src/data/` for now), testimonials, blog, newsletter, Cloudinary image pipeline,
+**Not built yet (from the roadmap):** editing English destination content in the admin page
+(it is edited in `frontend/src/data/` for now), testimonials, blog, newsletter, Cloudinary image pipeline,
 SEO sitemap, analytics.
