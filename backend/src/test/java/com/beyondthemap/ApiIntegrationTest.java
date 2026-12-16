@@ -44,7 +44,7 @@ class ApiIntegrationTest {
     void listsAllSeededDestinations() throws Exception {
         mvc.perform(get("/api/destinations"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(18)))
+                .andExpect(jsonPath("$", hasSize(19)))
                 .andExpect(jsonPath("$[0].slug").value("japan"))
                 .andExpect(jsonPath("$[0].placeCount").value(5))
                 .andExpect(jsonPath("$[0].vibes", contains("Culture", "Nature")));
@@ -68,13 +68,15 @@ class ApiIntegrationTest {
         mvc.perform(get("/api/destinations").param("lang", "ro"))
                 .andExpect(status().isOk())
                 .andExpect(header().string("Content-Language", "ro"))
-                .andExpect(jsonPath("$", hasSize(18)))
+                .andExpect(jsonPath("$", hasSize(19)))
                 .andExpect(jsonPath("$[0].slug").value("japan"))
                 .andExpect(jsonPath("$[0].name").value("Japonia"))
                 .andExpect(jsonPath("$[0].tagline", startsWith("Nopți de neon")))
-                // Not translated yet: English.
+                // Every seeded destination now has Romanian content; the English fallback for
+                // untranslated rows is covered by AdminEditKeepsTranslationsTest (new place "Nara").
                 .andExpect(jsonPath("$[1].slug").value("iceland"))
-                .andExpect(jsonPath("$[1].name").value("Iceland"))
+                .andExpect(jsonPath("$[1].name").value("Islanda"))
+                .andExpect(jsonPath("$[18].slug").value("oman"))
                 // Language-independent fields are untouched.
                 .andExpect(jsonPath("$[0].vibes", contains("Culture", "Nature")))
                 .andExpect(jsonPath("$[0].placeCount").value(5));

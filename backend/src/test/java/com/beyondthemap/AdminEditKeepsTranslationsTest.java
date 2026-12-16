@@ -47,6 +47,15 @@ class AdminEditKeepsTranslationsTest {
                 """, Long.class, slug);
     }
 
+    /** Translated places of Japan only, so the count does not change when other destinations get translated. */
+    private int japanPlaceTranslations() {
+        return jdbc.queryForObject("""
+                SELECT COUNT(*) FROM place_translation t
+                JOIN place p ON p.id = t.place_id JOIN destination d ON d.id = p.destination_id
+                WHERE d.slug = 'japan'
+                """, Integer.class);
+    }
+
     private ObjectNode place(ArrayNode places, String slug) {
         for (var p : places) {
             if (slug.equals(p.get("slug").asText())) return (ObjectNode) p;
@@ -57,8 +66,7 @@ class AdminEditKeepsTranslationsTest {
     @Test
     void editingADestinationKeepsItsTranslations() throws Exception {
         long kyotoBefore = placeId("kyoto");
-        Integer translatedPlacesBefore = jdbc.queryForObject("SELECT COUNT(*) FROM place_translation", Integer.class);
-        assertThat(translatedPlacesBefore).isEqualTo(5);
+        assertThat(japanPlaceTranslations()).isEqualTo(5);
 
         // Start from the current English content, the way an admin client would.
         String english = mvc.perform(get("/api/destinations/japan")).andReturn().getResponse().getContentAsString();
@@ -88,7 +96,7 @@ class AdminEditKeepsTranslationsTest {
         // Same row, so the translations that point at it are still there.
         assertThat(placeId("kyoto")).isEqualTo(kyotoBefore);
         // Okinawa's translation went with Okinawa; the other four stayed.
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM place_translation", Integer.class)).isEqualTo(4);
+        assertThat(japanPlaceTranslations()).isEqualTo(4);
 
         mvc.perform(get("/api/destinations/japan").param("lang", "ro"))
                 .andExpect(status().isOk())

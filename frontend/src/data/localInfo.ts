@@ -112,6 +112,11 @@ const INFO: Record<string, LocalInfo> = {
     spices: { en: 'Smoked paprika, Cajun seasoning, black pepper', ro: 'Boia afumată, condimente cajun, piper negru' },
     driving: 'right',
   },
+  oman: {
+    dish: { en: 'Shuwa (slow-cooked spiced lamb)', ro: 'Shuwa (miel condimentat gătit lent)' },
+    spices: { en: 'Bezar spice mix, dried lime (loomi), cardamom, saffron', ro: 'Amestecul bezar, lămâie uscată (loomi), cardamom, șofran' },
+    driving: 'right',
+  },
 };
 
 /** Local food and driving info of a destination, or undefined when none is known. */

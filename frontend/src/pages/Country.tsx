@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import PageHero from '../components/PageHero';
@@ -28,22 +29,10 @@ export default function Country() {
         <Link to="/destinations" className="mb-4 inline-block text-sm text-white/80 hover:text-white">{c.back}</Link>
       </PageHero>
 
-      <section className="container-page grid gap-8 py-14 md:grid-cols-[2fr_1fr]">
-        <p className="text-lg leading-relaxed text-plum/80">{d.description}</p>
-        <aside className="flex h-fit flex-col gap-4">
-          <div className="card bg-amber-soft p-6 shadow-none">
-            <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.bestTime}</p>
-            <p className="mt-2 font-medium text-plum">{d.bestTimeToVisit}</p>
-          </div>
-          {currency && (
-            <div className="card bg-amber-soft p-6 shadow-none">
-              <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.currency}</p>
-              <p className="mt-2 font-medium text-plum">
-                {curName.charAt(0).toUpperCase() + curName.slice(1)}{' '}
-                <span className="text-plum/70">({currency.code} · {currency.symbol})</span>
-              </p>
-            </div>
-          )}
+      <section className="container-page py-14">
+        {/* Description on the left, MAE button on the right (under it on phones). */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-10">
+          <p className="max-w-3xl text-lg leading-relaxed text-plum/80">{d.description}</p>
           {maeUrl && (
             <a
               href={maeUrl}
@@ -51,34 +40,45 @@ export default function Country() {
               rel="noopener noreferrer"
               title={c.travelConditionsHint(d.name)}
               aria-label={c.travelConditionsHint(d.name)}
-              className="btn-primary w-full text-center text-sm"
+              className="btn-primary shrink-0 text-center text-sm"
             >
               🇷🇴 {c.travelConditions} ↗
             </a>
           )}
+        </div>
+
+        {/* Practical info side by side: 1 column on phones, 2 on tablets, up to 4 on desktop. */}
+        <div className={`mt-10 grid gap-4 sm:grid-cols-2 ${info ? 'lg:grid-cols-4' : 'lg:grid-cols-2'}`}>
+          <InfoCard title={c.bestTime}>
+            <p className="font-medium text-plum">{d.bestTimeToVisit}</p>
+          </InfoCard>
+          {currency && (
+            <InfoCard title={c.currency}>
+              <p className="font-medium text-plum">{curName.charAt(0).toUpperCase() + curName.slice(1)}</p>
+              <p className="mt-1 text-sm text-plum/70">{currency.code} · {currency.symbol}</p>
+            </InfoCard>
+          )}
           {info && (
-            <div className="card bg-amber-soft p-6 shadow-none">
-              <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.food}</p>
-              <dl className="mt-2 space-y-2">
+            <InfoCard title={c.food}>
+              <dl className="space-y-2">
                 <div>
                   <dt className="text-xs font-semibold text-plum/60">{c.dish}</dt>
                   <dd className="font-medium text-plum">{info.dish[lang]}</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold text-plum/60">{c.spices}</dt>
-                  <dd className="font-medium text-plum">{info.spices[lang]}</dd>
+                  <dd className="text-sm text-plum/80">{info.spices[lang]}</dd>
                 </div>
               </dl>
-            </div>
+            </InfoCard>
           )}
           {info && (
-            <div className="card bg-amber-soft p-6 shadow-none">
-              <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.driving}</p>
-              <p className="mt-2 font-medium text-plum">{c.drivingSide[info.driving]}</p>
+            <InfoCard title={c.driving}>
+              <p className="font-medium text-plum">{c.drivingSide[info.driving]}</p>
               <p className="mt-1 text-sm text-plum/70">{c.drivingHint[info.driving]}</p>
-            </div>
+            </InfoCard>
           )}
-        </aside>
+        </div>
       </section>
 
       <section className="container-page pb-20">
@@ -115,5 +115,15 @@ export default function Country() {
         </div>
       </section>
     </>
+  );
+}
+
+/** One box of practical info on the destination page; boxes in a row get the same height. */
+function InfoCard({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="card flex h-full flex-col bg-amber-soft p-6 shadow-none">
+      <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-plum/70">{title}</p>
+      {children}
+    </div>
   );
 }
