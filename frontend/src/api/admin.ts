@@ -15,6 +15,8 @@ export interface InquiryView {
   email: string;
   phone: string | null;
   destinations: string[];
+  /** What the visitor typed after choosing "Other". */
+  otherDestination: string | null;
   travelFrom: string | null;
   travelTo: string | null;
   travelers: number;

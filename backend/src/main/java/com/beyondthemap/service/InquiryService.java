@@ -1,5 +1,6 @@
 package com.beyondthemap.service;
 
+import com.beyondthemap.dto.InquiryDtos;
 import com.beyondthemap.dto.InquiryDtos.InquiryRequest;
 import com.beyondthemap.dto.InquiryDtos.InquiryView;
 import com.beyondthemap.model.TripInquiry;
@@ -42,6 +43,8 @@ public class InquiryService {
         i.setEmail(r.email().trim());
         i.setPhone(blankToNull(r.phone()));
         i.setDestinations(String.join(",", r.destinations()));
+        // The typed destination only counts when "Other" is ticked.
+        i.setOtherDestination(r.destinations().contains(InquiryDtos.OTHER) ? blankToNull(r.otherDestination()) : null);
         i.setTravelFrom(r.travelFrom());
         i.setTravelTo(r.travelTo());
         i.setTravelers(r.travelers());
@@ -76,7 +79,8 @@ public class InquiryService {
 
     private static InquiryView toView(TripInquiry i) {
         List<String> dest = i.getDestinations() == null ? List.of() : Arrays.asList(i.getDestinations().split(","));
-        return new InquiryView(i.getId(), i.getName(), i.getEmail(), i.getPhone(), dest, i.getTravelFrom(),
+        return new InquiryView(i.getId(), i.getName(), i.getEmail(), i.getPhone(), dest, i.getOtherDestination(),
+                i.getTravelFrom(),
                 i.getTravelTo(), i.getTravelers(), i.getBudget(), i.getTravelStyle(), i.getMessage(),
                 i.getLang().code(), i.getStatus(), i.getCreatedAt());
     }

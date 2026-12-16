@@ -77,6 +77,8 @@ export interface TripInquiry {
   email: string;
   phone?: string;
   destinations: string[];
+  /** Free-text destination, sent when "other" is one of the destinations. */
+  otherDestination?: string;
   travelFrom?: string;
   travelTo?: string;
   travelers: number;

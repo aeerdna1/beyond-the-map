@@ -60,6 +60,10 @@ public class TripInquiry {
     /** Comma-separated destination slugs. */
     private String destinations;
 
+    /** Free-text destination when the visitor chose "Other" (V5 migration). */
+    @Column(name = "other_destination", length = 120)
+    private String otherDestination;
+
     @Column(name = "travel_from")
     private LocalDate travelFrom;
 
@@ -105,6 +109,8 @@ public class TripInquiry {
     public void setPhone(String phone) { this.phone = phone; }
     public String getDestinations() { return destinations; }
     public void setDestinations(String destinations) { this.destinations = destinations; }
+    public String getOtherDestination() { return otherDestination; }
+    public void setOtherDestination(String otherDestination) { this.otherDestination = otherDestination; }
     public LocalDate getTravelFrom() { return travelFrom; }
     public void setTravelFrom(LocalDate travelFrom) { this.travelFrom = travelFrom; }
     public LocalDate getTravelTo() { return travelTo; }

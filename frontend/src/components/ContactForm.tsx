@@ -17,6 +17,7 @@ const makeSchema = (e: Dict['form']['errors']) =>
       email: z.string().trim().email(e.email),
       phone: z.string().trim().max(30).optional(),
       destinations: z.array(z.string()).min(1, e.destinations),
+      otherDestination: z.string().trim().max(120).optional(),
       travelFrom: z.string().optional(),
       travelTo: z.string().optional(),
       travelers: z.number({ invalid_type_error: e.travelers }).int(e.travelers).min(1, e.travelers).max(50, e.travelers),
@@ -29,6 +30,11 @@ const makeSchema = (e: Dict['form']['errors']) =>
     .refine((v) => !v.travelFrom || !v.travelTo || v.travelTo >= v.travelFrom, {
       path: ['travelTo'],
       message: e.dates,
+    })
+    // "Other" needs the destination typed in the box that appears under the chips.
+    .refine((v) => !v.destinations.includes(OTHER) || (v.otherDestination ?? '').trim().length >= 2, {
+      path: ['otherDestination'],
+      message: e.other,
     });
 
 type FormValues = z.infer<ReturnType<typeof makeSchema>>;
@@ -37,6 +43,9 @@ type FormValues = z.infer<ReturnType<typeof makeSchema>>;
 // Labels come from t.form.budgets, which must keep the same order.
 const BUDGET_VALUES = ['< 1,500 EUR / person', '1,500 - 3,000 EUR / person', '3,000 - 5,000 EUR / person', '5,000+ EUR / person'];
 const STYLE_VALUES = ['relax', 'adventure', 'culture', 'mix'] as const;
+// Chip values that are not destination slugs. "other" comes with a free-text destination.
+const NOT_SURE = 'not-sure';
+const OTHER = 'other';
 
 export default function ContactForm({ preselect }: { preselect?: string }) {
   const t = useT();
@@ -52,6 +61,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
     resolver: zodResolver(schema),
     defaultValues: {
       destinations: preselect ? [preselect] : [],
+      otherDestination: '',
       travelers: 2,
       budget: '',
       travelStyle: '',
@@ -69,6 +79,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
   }, [schema]);
 
   const chosen = watch('destinations') ?? [];
+  const otherChosen = chosen.includes(OTHER);
   const style = watch('travelStyle');
   // Same list (and query cache) as the destination pages, already in the visitor's language.
   const { data: destinations } = useDestinations();
@@ -81,6 +92,8 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
       await api.submitInquiry({
         ...data,
         phone: data.phone || undefined,
+        // Only sent when "Other" is ticked, so a box filled in and then unticked is ignored.
+        otherDestination: data.destinations.includes(OTHER) ? data.otherDestination?.trim() || undefined : undefined,
         travelFrom: data.travelFrom || undefined,
         travelTo: data.travelTo || undefined,
         message: data.message || undefined,
@@ -135,7 +148,8 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
         <div className="flex flex-wrap gap-2">
           {[
             ...(destinations ?? []).map((d) => ({ v: d.slug, label: `${d.flag} ${d.name}` })),
-            { v: 'not-sure', label: f.notSure },
+            { v: NOT_SURE, label: f.notSure },
+            { v: OTHER, label: f.other },
           ].map((o) => {
             const on = chosen.includes(o.v);
             return (
@@ -147,6 +161,20 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
           })}
         </div>
         {err('destinations')}
+        {otherChosen && (
+          <div className="mt-4 sm:max-w-md">
+            <label className="label" htmlFor="otherDestination">{f.otherLabel}</label>
+            <input
+              id="otherDestination"
+              className="input"
+              maxLength={120}
+              placeholder={f.otherPlaceholder}
+              autoFocus
+              {...register('otherDestination')}
+            />
+            {err('otherDestination')}
+          </div>
+        )}
       </fieldset>
 
       <div className="grid gap-5 sm:grid-cols-2">

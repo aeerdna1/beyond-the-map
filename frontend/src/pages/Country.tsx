@@ -5,6 +5,7 @@ import { Loading, NotFoundBlock } from '../components/Status';
 import { useDestination, useTitle } from '../hooks/useData';
 import { travelConditionsUrl } from '../data/travelConditions';
 import { currencyName, localCurrency } from '../data/currencies';
+import { localInfo } from '../data/localInfo';
 import { useLang, useT } from '../i18n';
 
 export default function Country() {
@@ -19,6 +20,7 @@ export default function Country() {
   const maeUrl = travelConditionsUrl(d.slug);
   const currency = localCurrency(d.slug);
   const curName = currency ? currencyName(currency, lang) : '';
+  const info = localInfo(d.slug);
 
   return (
     <>
@@ -53,6 +55,28 @@ export default function Country() {
             >
               🇷🇴 {c.travelConditions} ↗
             </a>
+          )}
+          {info && (
+            <div className="card bg-amber-soft p-6 shadow-none">
+              <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.food}</p>
+              <dl className="mt-2 space-y-2">
+                <div>
+                  <dt className="text-xs font-semibold text-plum/60">{c.dish}</dt>
+                  <dd className="font-medium text-plum">{info.dish[lang]}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold text-plum/60">{c.spices}</dt>
+                  <dd className="font-medium text-plum">{info.spices[lang]}</dd>
+                </div>
+              </dl>
+            </div>
+          )}
+          {info && (
+            <div className="card bg-amber-soft p-6 shadow-none">
+              <p className="text-sm font-semibold uppercase tracking-wider text-plum/70">{c.driving}</p>
+              <p className="mt-2 font-medium text-plum">{c.drivingSide[info.driving]}</p>
+              <p className="mt-1 text-sm text-plum/70">{c.drivingHint[info.driving]}</p>
+            </div>
           )}
         </aside>
       </section>

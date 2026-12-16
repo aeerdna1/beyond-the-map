@@ -22,6 +22,17 @@ class MailServiceTest {
     }
 
     @Test
+    void ownerNotificationShowsTheTypedOtherDestination() {
+        TripInquiry i = inquiry(TripInquiry.Lang.EN);
+        i.setDestinations("japan,other");
+        i.setOtherDestination("Peru");
+        assertThat(MailService.ownerNotification(i).body()).contains("Destinations: japan,other: Peru");
+
+        i.setOtherDestination(null);
+        assertThat(MailService.ownerNotification(i).body()).contains("Destinations: japan,other");
+    }
+
+    @Test
     void englishVisitorGetsEnglishConfirmation() {
         MailService.Mail m = MailService.visitorConfirmation(inquiry(TripInquiry.Lang.EN));
         assertThat(m.subject()).isEqualTo("Your journey has already begun ✨");

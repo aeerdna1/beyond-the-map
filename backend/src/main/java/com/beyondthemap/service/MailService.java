@@ -10,6 +10,9 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
+import java.util.stream.Collectors;
+
 /**
  * Sends (1) a notification to the owner for every new trip request and
  * (2) a confirmation to the visitor. Disabled by default (app.mail.enabled=false),
@@ -61,7 +64,7 @@ public class MailService {
 
                 Message:
                 %s
-                """.formatted(i.getId(), reply, i.getName(), i.getEmail(), orDash(i.getPhone()), i.getDestinations(),
+                """.formatted(i.getId(), reply, i.getName(), i.getEmail(), orDash(i.getPhone()), destinations(i),
                         orDash(i.getTravelFrom()), orDash(i.getTravelTo()), i.getTravelers(), i.getBudget(),
                         i.getTravelStyle(), orDash(i.getMessage())));
     }
@@ -118,6 +121,16 @@ public class MailService {
             // The inquiry is already saved; a mail failure must not fail the request.
             log.error("Could not send mail to {}: {}", to, e.getMessage());
         }
+    }
+
+    /** Destination list for the owner; "other" is replaced by what the visitor typed. */
+    static String destinations(TripInquiry i) {
+        String list = i.getDestinations() == null ? "" : i.getDestinations();
+        String other = i.getOtherDestination();
+        if (other == null || other.isBlank()) return orDash(list);
+        return Arrays.stream(list.split(","))
+                .map(s -> s.equals("other") ? "other: " + other : s)
+                .collect(Collectors.joining(","));
     }
 
     private static String orDash(Object o) {

@@ -214,6 +214,7 @@ function Inquiries({ creds, onLogout }: { creds: AdminCredentials; onLogout: () 
   const { data: destinations } = useDestinations();
   const destName = (slug: string) => {
     if (slug === 'not-sure') return 'Not sure yet';
+    if (slug === 'other') return 'Other';
     const d = destinations?.find((x) => x.slug === slug);
     return d ? `${d.flag} ${d.name}` : slug;
   };
@@ -426,7 +427,11 @@ function InquiryCard({
           )}
         </Field>
         <Field label="Travellers">{i.travelers}</Field>
-        <Field label="Destinations">{i.destinations.map(destName).join(', ') || '-'}</Field>
+        <Field label="Destinations">
+          {i.destinations
+            .map((s) => (s === 'other' && i.otherDestination ? `Other: ${i.otherDestination}` : destName(s)))
+            .join(', ') || '-'}
+        </Field>
         <Field label="Dates">{dates}</Field>
         <Field label="Budget">{i.budget ?? '-'}</Field>
         <Field label="Travel style">{i.travelStyle ? (STYLE_LABEL[i.travelStyle] ?? i.travelStyle) : '-'}</Field>

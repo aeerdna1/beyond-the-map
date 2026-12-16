@@ -114,6 +114,15 @@ const en = {
     travelConditions: 'Travel conditions from Romania',
     travelConditionsHint: (name: string) =>
       `Official entry requirements for Romanian citizens travelling to ${name} (Romanian Ministry of Foreign Affairs, opens in a new tab)`,
+    food: '🍲 Traditional food',
+    dish: 'Must-try dish',
+    spices: 'Typical spices',
+    driving: '🚗 Driving',
+    drivingSide: { left: 'Drive on the left', right: 'Drive on the right' },
+    drivingHint: {
+      left: 'Traffic keeps to the left and the steering wheel is on the right. Look right first when crossing the street.',
+      right: 'Traffic keeps to the right and the steering wheel is on the left, just like in Romania.',
+    },
   },
   place: {
     didYouKnow: '💡 Did you know?',
@@ -173,6 +182,9 @@ const en = {
     travelers: 'Travellers *',
     where: 'Where would you like to go? *',
     notSure: '🤔 Not sure yet',
+    other: '🗺️ Other',
+    otherLabel: 'Which destination? *',
+    otherPlaceholder: 'e.g. Peru, Vietnam, the Maldives…',
     from: 'From',
     to: 'To',
     budget: 'Budget *',
@@ -194,7 +206,8 @@ const en = {
     errors: {
       name: 'Please tell me your name',
       email: 'That email does not look right',
-      destinations: 'Pick at least one destination (or "Not sure yet")',
+      destinations: 'Pick at least one destination (or "Not sure yet" / "Other")',
+      other: 'Please tell me where you would like to go',
       travelers: 'How many people? (1 - 50)',
       budget: 'Choose a budget range',
       style: 'Choose a travel style',

@@ -162,6 +162,36 @@ class ApiIntegrationTest {
     }
 
     @Test
+    void otherDestinationIsStoredAndShownToTheAdmin() throws Exception {
+        mvc.perform(post("/api/inquiries").contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_INQUIRY.replace("[\"japan\"]", "[\"other\"],\"otherDestination\":\"  Peru  \"")))
+                .andExpect(status().isAccepted());
+        assertThat(inquiries.findAll()).singleElement()
+                .extracting(TripInquiry::getOtherDestination).isEqualTo("Peru");
+        mvc.perform(get("/api/admin/inquiries").with(httpBasic("admin", "change-me")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].destinations", contains("other")))
+                .andExpect(jsonPath("$.content[0].otherDestination").value("Peru"));
+    }
+
+    @Test
+    void otherWithoutATypedDestinationIsRejected() throws Exception {
+        mvc.perform(post("/api/inquiries").contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_INQUIRY.replace("[\"japan\"]", "[\"other\"]")))
+                .andExpect(status().isBadRequest());
+        assertThat(inquiries.count()).isZero();
+    }
+
+    @Test
+    void typedDestinationIsIgnoredWithoutOther() throws Exception {
+        mvc.perform(post("/api/inquiries").contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_INQUIRY.replace("\"consent\":true", "\"consent\":true,\"otherDestination\":\"Peru\"")))
+                .andExpect(status().isAccepted());
+        assertThat(inquiries.findAll()).singleElement()
+                .extracting(TripInquiry::getOtherDestination).isNull();
+    }
+
+    @Test
     void rejectsUnknownLanguage() throws Exception {
         mvc.perform(post("/api/inquiries").contentType(MediaType.APPLICATION_JSON)
                         .content(VALID_INQUIRY.replace("\"consent\":true", "\"consent\":true,\"lang\":\"fr\"")))

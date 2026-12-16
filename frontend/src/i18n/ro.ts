@@ -113,6 +113,15 @@ const ro: Dict = {
     travelConditions: 'Condiții de călătorie din România',
     travelConditionsHint: (name: string) =>
       `Condițiile oficiale de călătorie pentru cetățenii români în ${name} (Ministerul Afacerilor Externe, se deschide într-o filă nouă)`,
+    food: '🍲 Mâncare tradițională',
+    dish: 'Preparatul de încercat',
+    spices: 'Condimente specifice',
+    driving: '🚗 Condusul',
+    drivingSide: { left: 'Se circulă pe stânga', right: 'Se circulă pe dreapta' },
+    drivingHint: {
+      left: 'Mașinile circulă pe partea stângă, iar volanul este pe dreapta. Când traversezi strada, uită-te întâi la dreapta.',
+      right: 'Mașinile circulă pe partea dreaptă, iar volanul este pe stânga, la fel ca în România.',
+    },
   },
   place: {
     didYouKnow: '💡 Știai că?',
@@ -172,6 +181,9 @@ const ro: Dict = {
     travelers: 'Călători *',
     where: 'Unde ai vrea să mergi? *',
     notSure: '🤔 Încă nu știu',
+    other: '🗺️ Altă destinație',
+    otherLabel: 'Ce destinație? *',
+    otherPlaceholder: 'ex. Peru, Vietnam, Maldive…',
     from: 'De la',
     to: 'Până la',
     budget: 'Buget *',
@@ -193,7 +205,8 @@ const ro: Dict = {
     errors: {
       name: 'Te rog să-mi spui cum te numești',
       email: 'Adresa de email nu pare corectă',
-      destinations: 'Alege cel puțin o destinație (sau „Încă nu știu”)',
+      destinations: 'Alege cel puțin o destinație (sau „Încă nu știu” / „Altă destinație”)',
+      other: 'Spune-mi unde ai vrea să mergi',
       travelers: 'Câte persoane? (1 - 50)',
       budget: 'Alege un interval de buget',
       style: 'Alege un stil de călătorie',

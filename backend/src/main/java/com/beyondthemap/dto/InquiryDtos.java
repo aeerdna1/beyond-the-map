@@ -18,6 +18,8 @@ public final class InquiryDtos {
             @NotBlank @Email @Size(max = 200) String email,
             @Size(max = 40) String phone,
             @NotEmpty @Size(max = 20) List<@Pattern(regexp = "[a-z0-9-]{1,80}") String> destinations,
+            /* Destination typed in by the visitor; required when destinations contains "other". */
+            @Size(max = 120) String otherDestination,
             LocalDate travelFrom,
             LocalDate travelTo,
             @Min(1) @Max(50) int travelers,
@@ -34,7 +36,16 @@ public final class InquiryDtos {
         public boolean isDateRangeValid() {
             return travelFrom == null || travelTo == null || !travelTo.isBefore(travelFrom);
         }
+
+        @AssertTrue(message = "otherDestination is required when \"other\" is chosen")
+        public boolean isOtherDestinationValid() {
+            return destinations == null || !destinations.contains(OTHER)
+                    || (otherDestination != null && otherDestination.trim().length() >= 2);
+        }
     }
+
+    /** Destination value of the "Other" chip; the actual place is in otherDestination. */
+    public static final String OTHER = "other";
 
     /** Admin view of an inquiry. */
     public record InquiryView(
@@ -43,6 +54,8 @@ public final class InquiryDtos {
             String email,
             String phone,
             List<String> destinations,
+            /* What the visitor typed after choosing "Other", or null. */
+            String otherDestination,
             LocalDate travelFrom,
             LocalDate travelTo,
             int travelers,
