@@ -180,7 +180,7 @@ Every "Plan my trip" request is saved and sends two emails:
 
    > Your journey has already begun. ✨
    >
-   > Thank you for sharing your dream with me. I'll be in touch within 24 hours to start turning it into a trip
+   > Thank you for sharing your dream with me. I'll be in touch within 48-72 hours to start turning it into a trip
    > that feels like you.
    >
    > With love,

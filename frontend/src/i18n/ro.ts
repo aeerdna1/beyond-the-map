@@ -167,7 +167,7 @@ const ro: Dict = {
     kicker: 'Planifică-mi călătoria',
     title: 'Hai să-ți construim călătoria',
     intro:
-      'Spune-mi câteva lucruri despre călătoria la care visezi. Te pot ajuta să creezi un itinerariu pe zile, să găsești bilete de avion, cazări și restaurante și să planifici totul în jurul dorințelor tale culinare - trimite-mi o cerere și îți răspund în 24 de ore cu idei și pașii următori.',
+      'Spune-mi câteva lucruri despre călătoria la care visezi. Te pot ajuta să creezi un itinerariu pe zile, să găsești bilete de avion, cazări și restaurante și să planifici totul în jurul dorințelor tale culinare - trimite-mi o cerere și îți răspund în 48-72 de ore cu idei și pașii următori.',
     talkDirect: 'Preferi să vorbim direct?',
     chat: 'Scrie-mi',
     phone: 'Telefon',
@@ -202,7 +202,7 @@ const ro: Dict = {
     submit: 'Trimite cererea de călătorie ✈',
     sendError: 'Ne pare rău, formularul nu a putut fi trimis acum. Te rog să-mi scrii pe WhatsApp sau pe email.',
     thanksTitle: 'Călătoria ta a început deja. ✨',
-    thanksText: 'Mulțumesc că mi-ai împărtășit visul tău. Îți scriu în cel mult 24 de ore, ca să începem să-l transformăm într-o călătorie care te reprezintă. O confirmare este deja în drum spre căsuța ta de email.',
+    thanksText: 'Mulțumesc că mi-ai împărtășit visul tău. Îți scriu în 48-72 de ore, ca să începem să-l transformăm într-o călătorie care te reprezintă. O confirmare este deja în drum spre căsuța ta de email.',
     errors: {
       name: 'Te rog să-mi spui cum te numești',
       email: 'Adresa de email nu pare corectă',

@@ -37,6 +37,6 @@ public class InquiryController {
         }
         service.submit(body);
         return ResponseEntity.status(HttpStatus.ACCEPTED)
-                .body(Map.of("message", "Thank you! I'll get back to you within 24h."));
+                .body(Map.of("message", "Thank you! I'll get back to you within 48-72h."));
     }
 }

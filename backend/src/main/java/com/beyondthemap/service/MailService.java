@@ -82,7 +82,7 @@ public class MailService {
 
                     Călătoria ta a început deja. ✨
 
-                    Mulțumesc că mi-ai împărtășit visul tău. Îți scriu în cel mult 24 de ore,
+                    Mulțumesc că mi-ai împărtășit visul tău. Îți scriu în 48-72 de ore,
                     ca să începem să-l transformăm într-o călătorie care te reprezintă.
 
                     Cu drag,
@@ -96,7 +96,7 @@ public class MailService {
 
                 Your journey has already begun. ✨
 
-                Thank you for sharing your dream with me. I'll be in touch within 24 hours
+                Thank you for sharing your dream with me. I'll be in touch within 48-72 hours
                 to start turning it into a trip that feels like you.
 
                 With love,

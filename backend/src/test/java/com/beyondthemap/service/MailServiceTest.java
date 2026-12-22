@@ -39,7 +39,7 @@ class MailServiceTest {
         assertThat(m.body()).startsWith("Hi Ana,")
                 .contains("Your journey has already begun. ✨")
                 .contains("Thank you for sharing your dream with me.")
-                .contains("within 24 hours")
+                .contains("within 48-72 hours")
                 .contains("a trip that feels like you.")
                 .contains("With love,\nBeyond the Map");
     }
@@ -50,7 +50,7 @@ class MailServiceTest {
         assertThat(m.subject()).isEqualTo("Călătoria ta a început deja ✨");
         assertThat(m.body()).startsWith("Bună, Ana,")
                 .contains("Călătoria ta a început deja. ✨")
-                .contains("în cel mult 24 de ore")
+                .contains("în 48-72 de ore")
                 .contains("Cu drag,\nBeyond the Map");
     }
 

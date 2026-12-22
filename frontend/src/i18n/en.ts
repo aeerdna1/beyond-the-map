@@ -168,7 +168,7 @@ const en = {
     kicker: 'Plan my trip',
     title: "Let's craft your journey",
     intro:
-      "Tell me a little about the trip you're dreaming of. I can help you build a day-by-day itinerary, find flights, accommodation and restaurants, and plan it all around your food cravings - just send me a request and I'll reply within 24 hours with ideas and next steps.",
+      "Tell me a little about the trip you're dreaming of. I can help you build a day-by-day itinerary, find flights, accommodation and restaurants, and plan it all around your food cravings - just send me a request and I'll reply within 48-72 hours with ideas and next steps.",
     talkDirect: 'Prefer to talk directly?',
     chat: 'Chat with me',
     phone: 'Phone',
@@ -203,7 +203,7 @@ const en = {
     submit: 'Send my trip request ✈',
     sendError: 'Sorry, the form could not be sent right now. Please message me on WhatsApp or by email instead.',
     thanksTitle: 'Your journey has already begun. ✨',
-    thanksText: "Thank you for sharing your dream with me. I'll be in touch within 24 hours to start turning it into a trip that feels like you. A confirmation is on its way to your inbox.",
+    thanksText: "Thank you for sharing your dream with me. I'll be in touch within 48-72 hours to start turning it into a trip that feels like you. A confirmation is on its way to your inbox.",
     errors: {
       name: 'Please tell me your name',
       email: 'That email does not look right',
