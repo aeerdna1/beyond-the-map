@@ -33,6 +33,8 @@ const CURRENCIES: Record<string, LocalCurrency> = {
   israel: { code: 'ILS', name: 'Israeli new shekel', symbol: '₪' },
   usa: { code: 'USD', name: 'US dollar', symbol: '$' },
   oman: { code: 'OMR', name: 'Omani rial', symbol: 'ر.ع.' },
+  spain: { code: 'EUR', name: 'Euro', symbol: '€' },
+  'dominican-republic': { code: 'DOP', name: 'Dominican peso', symbol: 'RD$' },
 };
 
 /** Local currency of a destination, or undefined when none is known. */

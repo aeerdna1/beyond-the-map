@@ -18,6 +18,8 @@ import { switzerland } from './switzerland';
 import { israel } from './israel';
 import { usa } from './usa';
 import { oman } from './oman';
+import { spain } from './spain';
+import { dominicanRepublic } from './dominicanRepublic';
 
 /**
  * Romanian destination content, keyed by destination slug. A destination that is not listed
@@ -45,4 +47,6 @@ export const ro: Record<string, DestinationTranslation> = {
   israel,
   usa,
   oman,
+  spain,
+  'dominican-republic': dominicanRepublic,
 };

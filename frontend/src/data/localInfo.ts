@@ -117,6 +117,16 @@ const INFO: Record<string, LocalInfo> = {
     spices: { en: 'Bezar spice mix, dried lime (loomi), cardamom, saffron', ro: 'Amestecul bezar, lămâie uscată (loomi), cardamom, șofran' },
     driving: 'right',
   },
+  spain: {
+    dish: { en: 'Paella valenciana', ro: 'Paella valenciana' },
+    spices: { en: 'Saffron, smoked paprika (pimentón), garlic, rosemary', ro: 'Șofran, boia afumată (pimentón), usturoi, rozmarin' },
+    driving: 'right',
+  },
+  'dominican-republic': {
+    dish: { en: 'La bandera (rice, red beans and stewed meat)', ro: 'La bandera (orez, fasole roșie și carne înăbușită)' },
+    spices: { en: 'Dominican oregano, sazón, cilantro, garlic', ro: 'Oregano dominican, sazón, coriandru, usturoi' },
+    driving: 'right',
+  },
 };
 
 /** Local food and driving info of a destination, or undefined when none is known. */

@@ -166,7 +166,7 @@ const ro: Dict = {
     kicker: 'Planifică-mi călătoria',
     title: 'Hai să-ți construim călătoria',
     intro:
-      'Spune-mi câteva lucruri despre călătoria la care visezi. Îți răspund în 24 de ore cu idei și pașii următori - fără niciun angajament.',
+      'Spune-mi câteva lucruri despre călătoria la care visezi. Te pot ajuta să creezi un itinerariu pe zile, să găsești bilete de avion, cazări și restaurante și să planifici totul în jurul dorințelor tale culinare - trimite-mi o cerere și îți răspund în 24 de ore cu idei și pașii următori.',
     talkDirect: 'Preferi să vorbim direct?',
     chat: 'Scrie-mi',
     phone: 'Telefon',

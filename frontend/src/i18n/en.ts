@@ -167,7 +167,7 @@ const en = {
     kicker: 'Plan my trip',
     title: "Let's craft your journey",
     intro:
-      "Tell me a little about the trip you're dreaming of. I'll reply within 24 hours with ideas and next steps - no commitment needed.",
+      "Tell me a little about the trip you're dreaming of. I can help you build a day-by-day itinerary, find flights, accommodation and restaurants, and plan it all around your food cravings - just send me a request and I'll reply within 24 hours with ideas and next steps.",
     talkDirect: 'Prefer to talk directly?',
     chat: 'Chat with me',
     phone: 'Phone',
