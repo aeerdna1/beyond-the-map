@@ -69,6 +69,7 @@ export const japan: DestinationTranslation = {
         4: { title: 'Onsen în Noboribetsu', description: 'Relaxează-te în izvoare cu sulf, lângă aburinda „Vale a Iadului”.' },
         5: { title: 'Fructe de mare proaspete în Otaru', description: 'Boluri cu uni, crab și icre de somon într-un orășel-port cu canale.' },
       },
+      gallery: [null, 'Zăpada pufoasă din Niseko', 'Festivalul Zăpezii din Sapporo', 'Câmpurile de lavandă din Furano', 'Valea Iadului din Noboribetsu', 'Fructe de mare proaspete în Otaru'],
     },
   },
 };
