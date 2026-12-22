@@ -123,6 +123,7 @@ const en = {
       left: 'Traffic keeps to the left and the steering wheel is on the right. Look right first when crossing the street.',
       right: 'Traffic keeps to the right and the steering wheel is on the left, just like in Romania.',
     },
+    permitTitle: 'International Driving Permit',
   },
   place: {
     didYouKnow: '💡 Did you know?',

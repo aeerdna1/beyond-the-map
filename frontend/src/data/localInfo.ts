@@ -19,6 +19,12 @@ export interface LocalInfo {
   /** Spices and flavours typical of the local cooking. */
   spices: Text;
   driving: DrivingSide;
+  /**
+   * Set when an International Driving Permit may be needed on top of a Romanian (EU) licence,
+   * by law or by rental companies. Shown on the destination page in a red warning box.
+   * Leave it out where the EU licence is enough (EU/EEA countries, Switzerland ...).
+   */
+  permit?: Text;
 }
 
 const INFO: Record<string, LocalInfo> = {
@@ -26,6 +32,10 @@ const INFO: Record<string, LocalInfo> = {
     dish: { en: 'Sushi', ro: 'Sushi' },
     spices: { en: 'Wasabi, shichimi togarashi, sansho pepper', ro: 'Wasabi, shichimi togarashi, piper sansho' },
     driving: 'left',
+    permit: {
+      en: 'Required: Japan only accepts an International Driving Permit in the 1949 Geneva Convention format, carried together with your national licence. Without it you cannot rent a car, so ask for the Geneva 1949 model when you apply.',
+      ro: 'Obligatoriu: Japonia acceptă doar permisul de conducere internațional în formatul Convenției de la Geneva din 1949, împreună cu permisul național. Fără el nu poți închiria o mașină, așa că cere modelul Geneva 1949 când îl soliciți.',
+    },
   },
   iceland: {
     dish: { en: 'Kjötsúpa (lamb soup)', ro: 'Kjötsúpa (supă de miel)' },
@@ -36,36 +46,64 @@ const INFO: Record<string, LocalInfo> = {
     dish: { en: 'Tagine', ro: 'Tajine' },
     spices: { en: 'Ras el hanout, cumin, saffron, cinnamon', ro: 'Ras el hanout, chimion, șofran, scorțișoară' },
     driving: 'right',
+    permit: {
+      en: 'Recommended: your EU licence is usually accepted, but some rental companies and police checks ask for an International Driving Permit, so it is worth having one.',
+      ro: 'Recomandat: permisul tău european este de obicei acceptat, dar unele firme de închirieri și unele controale ale poliției cer permisul de conducere internațional, așa că e bine să-l ai.',
+    },
   },
   thailand: {
     dish: { en: 'Pad Thai', ro: 'Pad Thai' },
     spices: { en: 'Lemongrass, galangal, kaffir lime leaves, Thai chilli', ro: 'Lemongrass, galangal, frunze de kaffir lime, ardei iute thailandez' },
     driving: 'left',
+    permit: {
+      en: 'Required: foreign drivers must carry an International Driving Permit together with their national licence. Police checks are common, and travel insurance may not pay without it. For scooters you also need the motorcycle category (A).',
+      ro: 'Obligatoriu: șoferii străini trebuie să aibă permisul de conducere internațional împreună cu cel național. Controalele poliției sunt frecvente, iar asigurarea de călătorie poate refuza plata fără el. Pentru scuter ai nevoie și de categoria A (motocicletă).',
+    },
   },
   bali: {
     dish: { en: 'Babi guling (spit-roasted pork)', ro: 'Babi guling (porc la proțap)' },
     spices: { en: 'Turmeric, galangal, lemongrass, candlenut', ro: 'Turmeric, galangal, lemongrass, nucă de lumânare' },
     driving: 'left',
+    permit: {
+      en: 'Required: Indonesia asks for an International Driving Permit together with your national licence, for cars and scooters alike (scooters need category A). Police checks on tourists are frequent in Bali.',
+      ro: 'Obligatoriu: Indonezia cere permisul de conducere internațional împreună cu cel național, atât pentru mașină, cât și pentru scuter (pentru scuter ai nevoie de categoria A). În Bali, controalele poliției la turiști sunt frecvente.',
+    },
   },
   malaysia: {
     dish: { en: 'Nasi lemak', ro: 'Nasi lemak' },
     spices: { en: 'Sambal chilli, pandan, lemongrass, turmeric', ro: 'Sambal (pastă de ardei iute), pandan, lemongrass, turmeric' },
     driving: 'left',
+    permit: {
+      en: 'Recommended: a licence that is not in English or Malay should be backed by an International Driving Permit, and rental companies usually ask for one.',
+      ro: 'Recomandat: un permis care nu este în engleză sau malaeză trebuie însoțit de permisul de conducere internațional, iar firmele de închirieri îl cer de obicei.',
+    },
   },
   singapore: {
     dish: { en: 'Hainanese chicken rice', ro: 'Orez cu pui Hainanese' },
     spices: { en: 'Ginger, garlic, chilli sauce, pandan', ro: 'Ghimbir, usturoi, sos de ardei iute, pandan' },
     driving: 'left',
+    permit: {
+      en: 'Required: a licence that is not in English must be accompanied by an International Driving Permit (or an official English translation). Public transport is excellent, so most visitors never need a car.',
+      ro: 'Obligatoriu: un permis care nu este în engleză trebuie însoțit de permisul de conducere internațional (sau de o traducere oficială în engleză). Transportul public este excelent, așa că majoritatea turiștilor nu au nevoie de mașină.',
+    },
   },
   hawaii: {
     dish: { en: 'Poke', ro: 'Poke' },
     spices: { en: 'Red alaea sea salt, inamona (roasted kukui nut), limu seaweed', ro: 'Sare roșie alaea, inamona (nucă kukui prăjită), alge limu' },
     driving: 'right',
+    permit: {
+      en: 'May be required: a European licence is generally valid, but some rental companies ask for an International Driving Permit when the licence is not in English. It avoids problems at the rental desk or at a police stop.',
+      ro: 'Poate fi cerut: permisul european este în general valabil, dar unele firme de închirieri cer permisul de conducere internațional dacă permisul nu este în engleză. Te scutește de probleme la ghișeul de închirieri sau la un control al poliției.',
+    },
   },
   egypt: {
     dish: { en: 'Koshari', ro: 'Koshari' },
     spices: { en: 'Cumin, coriander, dukkah', ro: 'Chimion, coriandru, dukkah' },
     driving: 'right',
+    permit: {
+      en: 'Required: Egypt asks foreign drivers for an International Driving Permit together with the national licence. Most visitors hire a driver or use taxis instead.',
+      ro: 'Obligatoriu: Egiptul cere șoferilor străini permisul de conducere internațional împreună cu cel național. Majoritatea turiștilor preferă un șofer sau taxiuri.',
+    },
   },
   italy: {
     dish: { en: 'Neapolitan pizza', ro: 'Pizza napoletană' },
@@ -81,11 +119,19 @@ const INFO: Record<string, LocalInfo> = {
     dish: { en: 'Asado', ro: 'Asado' },
     spices: { en: 'Chimichurri: parsley, oregano, garlic, chilli flakes', ro: 'Chimichurri: pătrunjel, oregano, usturoi, fulgi de ardei iute' },
     driving: 'right',
+    permit: {
+      en: 'Required: drivers from outside South America need an International Driving Permit together with their national licence. Rental companies and police checks ask for it.',
+      ro: 'Obligatoriu: șoferii din afara Americii de Sud au nevoie de permisul de conducere internațional împreună cu cel național. Firmele de închirieri și poliția îl cer.',
+    },
   },
   chile: {
     dish: { en: 'Pastel de choclo', ro: 'Pastel de choclo' },
     spices: { en: 'Merkén (smoked chilli), cumin, oregano', ro: 'Merkén (ardei iute afumat), chimion, oregano' },
     driving: 'right',
+    permit: {
+      en: 'Required: Chile asks foreign drivers for an International Driving Permit together with the national licence, and the Carabineros police may ask for it at checks.',
+      ro: 'Obligatoriu: Chile cere șoferilor străini permisul de conducere internațional împreună cu cel național, iar poliția (Carabineros) îl poate cere la controale.',
+    },
   },
   france: {
     dish: { en: 'Bœuf bourguignon', ro: 'Bœuf bourguignon' },
@@ -106,16 +152,28 @@ const INFO: Record<string, LocalInfo> = {
     dish: { en: 'Falafel with hummus', ro: 'Falafel cu hummus' },
     spices: { en: "Za'atar, sumac, cumin", ro: "Za'atar, sumac, chimion" },
     driving: 'right',
+    permit: {
+      en: 'Recommended: a foreign licence is valid for up to a year, but a licence that is not in English or Hebrew should be backed by an International Driving Permit, and rental companies often ask for it.',
+      ro: 'Recomandat: permisul străin este valabil până la un an, dar un permis care nu este în engleză sau ebraică trebuie însoțit de permisul de conducere internațional, iar firmele de închirieri îl cer adesea.',
+    },
   },
   usa: {
     dish: { en: 'Barbecue (smoked ribs and brisket)', ro: 'Barbecue (coaste și piept de vită afumate)' },
     spices: { en: 'Smoked paprika, Cajun seasoning, black pepper', ro: 'Boia afumată, condimente cajun, piper negru' },
     driving: 'right',
+    permit: {
+      en: 'May be required: a European licence is generally valid, but some states and rental companies ask for an International Driving Permit when the licence is not in English. It avoids problems at the rental desk or at a police stop.',
+      ro: 'Poate fi cerut: permisul european este în general valabil, dar unele state și firme de închirieri cer permisul de conducere internațional dacă permisul nu este în engleză. Te scutește de probleme la ghișeul de închirieri sau la un control al poliției.',
+    },
   },
   oman: {
     dish: { en: 'Shuwa (slow-cooked spiced lamb)', ro: 'Shuwa (miel condimentat gătit lent)' },
     spices: { en: 'Bezar spice mix, dried lime (loomi), cardamom, saffron', ro: 'Amestecul bezar, lămâie uscată (loomi), cardamom, șofran' },
     driving: 'right',
+    permit: {
+      en: 'May be required: some rental companies in Oman ask for an International Driving Permit together with your national licence, so check with the company before you book.',
+      ro: 'Poate fi cerut: unele firme de închirieri din Oman cer permisul de conducere internațional împreună cu cel național, așa că întreabă firma înainte să rezervi.',
+    },
   },
   spain: {
     dish: { en: 'Paella valenciana', ro: 'Paella valenciana' },
@@ -126,6 +184,10 @@ const INFO: Record<string, LocalInfo> = {
     dish: { en: 'La bandera (rice, red beans and stewed meat)', ro: 'La bandera (orez, fasole roșie și carne înăbușită)' },
     spices: { en: 'Dominican oregano, sazón, cilantro, garlic', ro: 'Oregano dominican, sazón, coriandru, usturoi' },
     driving: 'right',
+    permit: {
+      en: 'May be required: your national licence is valid for the first 30 days. For longer stays, or if the rental company asks for it, you need an International Driving Permit.',
+      ro: 'Poate fi cerut: permisul național este valabil în primele 30 de zile. Pentru șederi mai lungi sau dacă firma de închirieri îl cere, ai nevoie de permisul de conducere internațional.',
+    },
   },
 };
 

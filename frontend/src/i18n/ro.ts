@@ -122,6 +122,7 @@ const ro: Dict = {
       left: 'Mașinile circulă pe partea stângă, iar volanul este pe dreapta. Când traversezi strada, uită-te întâi la dreapta.',
       right: 'Mașinile circulă pe partea dreaptă, iar volanul este pe stânga, la fel ca în România.',
     },
+    permitTitle: 'Permis de conducere internațional',
   },
   place: {
     didYouKnow: '💡 Știai că?',

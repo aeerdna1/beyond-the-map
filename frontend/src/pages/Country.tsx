@@ -79,6 +79,17 @@ export default function Country() {
             </InfoCard>
           )}
         </div>
+
+        {/* Shown only where an International Driving Permit may be needed (see localInfo.ts). */}
+        {info?.permit && (
+          <div role="note" className="mt-4 flex items-start gap-4 rounded-card border-2 border-red-500 bg-red-50 p-5">
+            <WarningIcon />
+            <div>
+              <p className="font-semibold text-red-700">{c.permitTitle}</p>
+              <p className="mt-1 text-sm text-red-900/80">{info.permit[lang]}</p>
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="container-page pb-20">
@@ -115,6 +126,17 @@ export default function Country() {
         </div>
       </section>
     </>
+  );
+}
+
+/** Red warning triangle with an exclamation mark, drawn as SVG so it looks the same everywhere. */
+function WarningIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-8 w-8 shrink-0 text-red-600" aria-hidden="true">
+      <path d="M12 2.5 1.5 21h21L12 2.5Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <rect x="11" y="8.5" width="2" height="7" rx="1" fill="white" />
+      <circle cx="12" cy="18" r="1.2" fill="white" />
+    </svg>
   );
 }
 
