@@ -12,7 +12,7 @@ export type Feature = (typeof FEATURES)[number];
 
 /** Package level; the name shown on the card comes from `packages.names[tier]`. */
 export type PackageTier = 'full' | 'essential';
-export type PackageGroupId = 'europe-short' | 'europe-long';
+export type PackageGroupId = 'europe-short' | 'europe-long' | 'world-short' | 'world-long';
 
 export interface TravelPackage {
   tier: PackageTier;
@@ -44,6 +44,21 @@ export const PACKAGE_GROUPS: PackageGroup[] = [
     packages: [
       { tier: 'full', price: 139.99, includes: FULL, featured: true },
       { tier: 'essential', price: 109.99, includes: ESSENTIAL },
+    ],
+  },
+  // Other continents: 20 EUR more than the matching Europe package.
+  {
+    id: 'world-short',
+    packages: [
+      { tier: 'full', price: 109.99, includes: FULL, featured: true },
+      { tier: 'essential', price: 79.99, includes: ESSENTIAL },
+    ],
+  },
+  {
+    id: 'world-long',
+    packages: [
+      { tier: 'full', price: 159.99, includes: FULL, featured: true },
+      { tier: 'essential', price: 129.99, includes: ESSENTIAL },
     ],
   },
 ];

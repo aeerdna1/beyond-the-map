@@ -182,6 +182,8 @@ const ro: Dict = {
     groups: {
       'europe-short': { title: 'Europa', duration: 'Călătorii de până la 7 zile' },
       'europe-long': { title: 'Europa', duration: 'Călătorii de 7-14 zile' },
+      'world-short': { title: 'Alte continente', duration: 'Călătorii de până la 7 zile' },
+      'world-long': { title: 'Alte continente', duration: 'Călătorii de 7-14 zile' },
     },
     names: { full: 'Pachet complet', essential: 'Pachet itinerariu' },
     features: {

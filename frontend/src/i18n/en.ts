@@ -184,6 +184,8 @@ const en = {
     groups: {
       'europe-short': { title: 'Europe', duration: 'Trips of up to 7 days' },
       'europe-long': { title: 'Europe', duration: 'Trips of 7-14 days' },
+      'world-short': { title: 'Other continents', duration: 'Trips of up to 7 days' },
+      'world-long': { title: 'Other continents', duration: 'Trips of 7-14 days' },
     } as Record<PackageGroupId, { title: string; duration: string }>,
     names: { full: 'Complete package', essential: 'Itinerary package' } as Record<PackageTier, string>,
     features: {
