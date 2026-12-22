@@ -61,12 +61,13 @@ public class MailService {
                 Travellers:   %d
                 Budget:       %s
                 Style:        %s
+                Package:      %s
 
                 Message:
                 %s
                 """.formatted(i.getId(), reply, i.getName(), i.getEmail(), orDash(i.getPhone()), destinations(i),
                         orDash(i.getTravelFrom()), orDash(i.getTravelTo()), i.getTravelers(), i.getBudget(),
-                        i.getTravelStyle(), orDash(i.getMessage())));
+                        i.getTravelStyle(), orDash(i.getTravelPackage()), orDash(i.getMessage())));
     }
 
     /**

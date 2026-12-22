@@ -33,6 +33,14 @@ class MailServiceTest {
     }
 
     @Test
+    void ownerNotificationShowsTheChosenPackage() {
+        TripInquiry i = inquiry(TripInquiry.Lang.EN);
+        assertThat(MailService.ownerNotification(i).body()).contains("Package:      -");
+        i.setTravelPackage("world-long.essential");
+        assertThat(MailService.ownerNotification(i).body()).contains("Package:      world-long.essential");
+    }
+
+    @Test
     void englishVisitorGetsEnglishConfirmation() {
         MailService.Mail m = MailService.visitorConfirmation(inquiry(TripInquiry.Lang.EN));
         assertThat(m.subject()).isEqualTo("Your journey has already begun ✨");

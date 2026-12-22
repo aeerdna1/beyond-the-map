@@ -62,3 +62,27 @@ export const PACKAGE_GROUPS: PackageGroup[] = [
     ],
   },
 ];
+
+/** Package reference used in links and in trip requests, e.g. "europe-short.full". */
+export type PackageId = `${PackageGroupId}.${PackageTier}`;
+
+/** Every package with its id, in page order (group by group). */
+export const PACKAGE_OPTIONS = PACKAGE_GROUPS.flatMap((group) =>
+  group.packages.map((pkg) => ({ id: `${group.id}.${pkg.tier}` as PackageId, group: group.id, pkg })),
+);
+
+/** True for an id from PACKAGE_OPTIONS; anything else (e.g. a mistyped URL) is ignored. */
+export const isPackageId = (value: string | null | undefined): value is PackageId =>
+  PACKAGE_OPTIONS.some((o) => o.id === value);
+
+/**
+ * Euro price in the visitor's language: "€89.99" in English, "89,99 €" in Romanian.
+ * Whole prices without decimals ("119 €"), the others with two.
+ */
+export const formatPrice = (value: number, lang: string) =>
+  new Intl.NumberFormat(lang, {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(value);

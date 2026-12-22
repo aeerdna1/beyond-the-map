@@ -202,6 +202,8 @@ const ro: Dict = {
     note: 'Prețurile sunt estimative și acoperă doar serviciul de planificare, fără costul biletelor de avion, al cazării, al activităților sau al taxelor de viză. Trimite-mi o cerere și îți confirm prețul final pentru călătoria ta.',
   },
   form: {
+    package: 'Pachet de călătorie',
+    noPackage: 'Fără pachet / încă nu știu',
     name: 'Numele tău *',
     namePlaceholder: 'Ana Popescu',
     email: 'Email *',

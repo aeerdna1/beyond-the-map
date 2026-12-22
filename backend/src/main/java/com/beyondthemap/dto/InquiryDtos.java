@@ -26,6 +26,9 @@ public final class InquiryDtos {
             @NotBlank @Size(max = 60) String budget,
             @NotBlank @Size(max = 40) String travelStyle,
             @Size(max = 2000) String message,
+            /* Package chosen on the Packages page, e.g. "europe-short.full". Optional. */
+            @Size(max = 40) @Pattern(regexp = "[a-z-]{1,30}\\.[a-z]{1,9}", message = "invalid travelPackage")
+            String travelPackage,
             @AssertTrue(message = "consent is required") boolean consent,
             /* Site language ("en" or "ro"); picks the confirmation email language. Optional, defaults to "en". */
             @Pattern(regexp = "en|ro", message = "lang must be en or ro") String lang,
@@ -62,6 +65,8 @@ public final class InquiryDtos {
             String budget,
             String travelStyle,
             String message,
+            /* Package chosen on the Packages page, or null. */
+            String travelPackage,
             /* "en" or "ro": the language to reply in. */
             String lang,
             TripInquiry.Status status,

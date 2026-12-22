@@ -81,6 +81,10 @@ public class TripInquiry {
     @Column(columnDefinition = "TEXT")
     private String message;
 
+    /** Package chosen on the Packages page, e.g. "europe-short.full" (V6 migration). */
+    @Column(name = "travel_package", length = 40)
+    private String travelPackage;
+
     @Column(nullable = false)
     private boolean consent;
 
@@ -123,6 +127,8 @@ public class TripInquiry {
     public void setTravelStyle(String travelStyle) { this.travelStyle = travelStyle; }
     public String getMessage() { return message; }
     public void setMessage(String message) { this.message = message; }
+    public String getTravelPackage() { return travelPackage; }
+    public void setTravelPackage(String travelPackage) { this.travelPackage = travelPackage; }
     public boolean isConsent() { return consent; }
     public void setConsent(boolean consent) { this.consent = consent; }
     public Lang getLang() { return lang; }

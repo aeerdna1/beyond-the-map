@@ -199,6 +199,27 @@ class ApiIntegrationTest {
     }
 
     @Test
+    void travelPackageIsStoredAndShownToTheAdmin() throws Exception {
+        mvc.perform(post("/api/inquiries").contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_INQUIRY.replace("\"consent\":true", "\"consent\":true,\"travelPackage\":\"europe-short.full\"")))
+                .andExpect(status().isAccepted());
+        assertThat(inquiries.findAll()).singleElement()
+                .extracting(TripInquiry::getTravelPackage).isEqualTo("europe-short.full");
+        mvc.perform(get("/api/admin/inquiries").with(httpBasic("admin", "change-me")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].travelPackage").value("europe-short.full"));
+    }
+
+    @Test
+    void rejectsMalformedTravelPackage() throws Exception {
+        mvc.perform(post("/api/inquiries").contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_INQUIRY.replace("\"consent\":true", "\"consent\":true,\"travelPackage\":\"<script>\"")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.travelPackage").exists());
+        assertThat(inquiries.count()).isZero();
+    }
+
+    @Test
     void rejectsUnknownLanguage() throws Exception {
         mvc.perform(post("/api/inquiries").contentType(MediaType.APPLICATION_JSON)
                         .content(VALID_INQUIRY.replace("\"consent\":true", "\"consent\":true,\"lang\":\"fr\"")))

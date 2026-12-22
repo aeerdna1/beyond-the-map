@@ -51,6 +51,7 @@ public class InquiryService {
         i.setBudget(r.budget());
         i.setTravelStyle(r.travelStyle());
         i.setMessage(blankToNull(r.message()));
+        i.setTravelPackage(blankToNull(r.travelPackage()));
         i.setConsent(r.consent());
         i.setLang(TripInquiry.Lang.fromCode(r.lang()));
         repo.save(i);
@@ -82,6 +83,7 @@ public class InquiryService {
         return new InquiryView(i.getId(), i.getName(), i.getEmail(), i.getPhone(), dest, i.getOtherDestination(),
                 i.getTravelFrom(),
                 i.getTravelTo(), i.getTravelers(), i.getBudget(), i.getTravelStyle(), i.getMessage(),
+                i.getTravelPackage(),
                 i.getLang().code(), i.getStatus(), i.getCreatedAt());
     }
 

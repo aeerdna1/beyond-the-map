@@ -1,22 +1,14 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTitle } from '../hooks/useData';
-import { FEATURES, PACKAGE_GROUPS } from '../data/packages';
+import { FEATURES, PACKAGE_GROUPS, formatPrice } from '../data/packages';
 import { useLang, useT } from '../i18n';
 
 export default function Packages() {
   const { packages: p } = useT();
   const { lang } = useLang();
   useTitle(p.title);
-  // Euro in the visitor's language: "€99.99" in English, "99,99 €" in Romanian.
-  // Whole prices without decimals ("119 €"), the others with two ("149,99 €").
-  const price = (value: number) =>
-    new Intl.NumberFormat(lang, {
-      style: 'currency',
-      currency: 'EUR',
-      minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
-      maximumFractionDigits: 2,
-    }).format(value);
+  const price = (value: number) => formatPrice(value, lang);
 
   return (
     <div className="container-page py-14">
@@ -67,7 +59,11 @@ export default function Packages() {
                   })}
                 </ul>
 
-                <Link to="/plan-my-trip" className={`mt-8 text-center ${pkg.featured ? 'btn-primary' : 'btn-primary opacity-90'}`}>
+                {/* The Plan my trip form opens with this package already selected. */}
+                <Link
+                  to={`/plan-my-trip?package=${group.id}.${pkg.tier}`}
+                  className={`mt-8 text-center ${pkg.featured ? 'btn-primary' : 'btn-primary opacity-90'}`}
+                >
                   {p.choose}
                 </Link>
               </motion.div>

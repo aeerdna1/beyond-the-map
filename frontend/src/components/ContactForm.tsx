@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { api } from '../api/client';
 import { CONTACT } from '../data/site';
+import { PACKAGE_GROUPS, formatPrice, type PackageId } from '../data/packages';
 import { useDestinations } from '../hooks/useData';
 import { useLang, useT, type Dict } from '../i18n';
 
@@ -23,6 +24,8 @@ const makeSchema = (e: Dict['form']['errors']) =>
       travelers: z.number({ invalid_type_error: e.travelers }).int(e.travelers).min(1, e.travelers).max(50, e.travelers),
       budget: z.string().min(1, e.budget),
       travelStyle: z.string().min(1, e.style),
+      // Optional: "" means no package chosen.
+      travelPackage: z.string().max(40).optional(),
       message: z.string().max(2000).optional(),
       consent: z.boolean().refine((v) => v, e.consent),
       website: z.string().max(0).optional(), // honeypot
@@ -47,7 +50,7 @@ const STYLE_VALUES = ['relax', 'adventure', 'culture', 'mix'] as const;
 const NOT_SURE = 'not-sure';
 const OTHER = 'other';
 
-export default function ContactForm({ preselect }: { preselect?: string }) {
+export default function ContactForm({ preselect, preselectPackage }: { preselect?: string; preselectPackage?: PackageId }) {
   const t = useT();
   const { lang } = useLang();
   const f = t.form;
@@ -65,6 +68,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
       travelers: 2,
       budget: '',
       travelStyle: '',
+      travelPackage: preselectPackage ?? '',
       consent: false,
     },
   });
@@ -81,6 +85,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
   const chosen = watch('destinations') ?? [];
   const otherChosen = chosen.includes(OTHER);
   const style = watch('travelStyle');
+  const chosenPackage = watch('travelPackage') ?? '';
   // Same list (and query cache) as the destination pages, already in the visitor's language.
   const { data: destinations } = useDestinations();
 
@@ -97,6 +102,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
         travelFrom: data.travelFrom || undefined,
         travelTo: data.travelTo || undefined,
         message: data.message || undefined,
+        travelPackage: data.travelPackage || undefined,
         // The confirmation email is sent in the language the visitor is using.
         lang,
       });
@@ -213,6 +219,38 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
         <label className="label" htmlFor="message">{f.message}</label>
         <textarea id="message" rows={4} className="input" placeholder={f.messagePlaceholder} {...register('message')} />
       </div>
+
+      {/* Travel package: preselected when the visitor comes from the Packages page. Optional. */}
+      <fieldset>
+        <legend className="label">{f.package}</legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {PACKAGE_GROUPS.map((group) => (
+            <div key={group.id}>
+              <p className="mb-2 text-sm text-plum/60">
+                {t.packages.groups[group.id].title} · {t.packages.groups[group.id].duration}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {group.packages.map((pkg) => {
+                  const id = `${group.id}.${pkg.tier}`;
+                  const on = chosenPackage === id;
+                  return (
+                    <label key={id} className={`chip cursor-pointer border ${on ? 'border-sunset bg-sunset text-white' : 'border-plum/15 bg-white text-plum hover:border-coral'}`}>
+                      <input type="radio" value={id} className="sr-only" {...register('travelPackage')} />
+                      {t.packages.names[pkg.tier]} · {formatPrice(pkg.price, lang)}
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3">
+          <label className={`chip cursor-pointer border ${chosenPackage === '' ? 'border-sunset bg-sunset text-white' : 'border-plum/15 bg-white text-plum hover:border-coral'}`}>
+            <input type="radio" value="" className="sr-only" {...register('travelPackage')} />
+            {f.noPackage}
+          </label>
+        </div>
+      </fieldset>
 
       {/* Honeypot - hidden from humans */}
       <input type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden {...register('website')} />

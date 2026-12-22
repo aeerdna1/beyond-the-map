@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import ContactForm from '../components/ContactForm';
 import { useTitle } from '../hooks/useData';
 import { CONTACT } from '../data/site';
+import { isPackageId } from '../data/packages';
 import { useT } from '../i18n';
 
 export default function PlanTrip() {
@@ -9,6 +10,9 @@ export default function PlanTrip() {
   useTitle(pt.kicker);
   const [params] = useSearchParams();
   const preselect = params.get('destination') ?? undefined;
+  // Set by the "Request this package" buttons on the Packages page; unknown values are ignored.
+  const packageParam = params.get('package');
+  const preselectPackage = isPackageId(packageParam) ? packageParam : undefined;
 
   const direct = [
     { icon: '💬', label: 'WhatsApp', value: pt.chat, href: CONTACT.whatsapp, external: true },
@@ -26,7 +30,7 @@ export default function PlanTrip() {
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_320px]">
-        <ContactForm preselect={preselect} />
+        <ContactForm preselect={preselect} preselectPackage={preselectPackage} />
 
         <aside className="space-y-4">
           <p className="font-serif text-2xl font-bold">{pt.talkDirect}</p>

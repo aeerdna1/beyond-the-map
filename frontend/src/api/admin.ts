@@ -23,6 +23,8 @@ export interface InquiryView {
   budget: string | null;
   travelStyle: string | null;
   message: string | null;
+  /** Package from the Packages page, e.g. "europe-short.full". */
+  travelPackage: string | null;
   /** Language the visitor used the site in: the language to reply in. */
   lang: 'en' | 'ro';
   status: InquiryStatus;

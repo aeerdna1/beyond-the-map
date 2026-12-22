@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useDestinations, useTitle } from '../hooks/useData';
 import AdminTranslations from '../components/AdminTranslations';
+import { PACKAGE_OPTIONS, formatPrice } from '../data/packages';
+import en from '../i18n/en';
 import {
   AdminAuthError,
   adminApi,
@@ -37,6 +39,15 @@ const STYLE_LABEL: Record<string, string> = {
   adventure: 'Adventure',
   culture: 'Culture',
   mix: 'A bit of everything',
+};
+
+// "europe-short.full" -> "Europe, Trips of up to 7 days - Complete package (89.99 EUR)".
+// Unknown values (e.g. a package that was renamed later) are shown as stored.
+const packageLabel = (id: string) => {
+  const o = PACKAGE_OPTIONS.find((p) => p.id === id);
+  if (!o) return id;
+  const g = en.packages.groups[o.group];
+  return `${g.title}, ${g.duration} - ${en.packages.names[o.pkg.tier]} (${formatPrice(o.pkg.price, 'en')})`;
 };
 
 const dateTime = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
@@ -435,6 +446,7 @@ function InquiryCard({
         <Field label="Dates">{dates}</Field>
         <Field label="Budget">{i.budget ?? '-'}</Field>
         <Field label="Travel style">{i.travelStyle ? (STYLE_LABEL[i.travelStyle] ?? i.travelStyle) : '-'}</Field>
+        <Field label="Package">{i.travelPackage ? packageLabel(i.travelPackage) : '-'}</Field>
       </dl>
 
       {i.message && (

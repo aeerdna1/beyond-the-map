@@ -204,6 +204,8 @@ const en = {
     note: 'Prices are estimates for the planning service only and do not include the cost of flights, accommodation, activities or visa fees. Send me a request and I will confirm the final price for your trip.',
   },
   form: {
+    package: 'Travel package',
+    noPackage: 'No package / not sure yet',
     name: 'Your name *',
     namePlaceholder: 'Ana Popescu',
     email: 'Email *',

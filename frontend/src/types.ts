@@ -85,6 +85,8 @@ export interface TripInquiry {
   budget: string;
   travelStyle: string;
   message?: string;
+  /** Package from the Packages page, e.g. "europe-short.full". */
+  travelPackage?: string;
   consent: boolean;
   /** Language the visitor used the site in; picks the confirmation email language. */
   lang?: 'en' | 'ro';
