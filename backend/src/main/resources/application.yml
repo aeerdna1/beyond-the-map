@@ -49,6 +49,8 @@ app:
   rate-limit:
     # Max inquiries per IP per hour.
     inquiries-per-hour: ${INQUIRY_RATE_LIMIT:5}
+  # How long browsers may keep the public destination API responses (seconds). 0 = always ask again.
+  content-cache-seconds: ${CONTENT_CACHE_SECONDS:600}
 
 ---
 # Local development without PostgreSQL: `mvn spring-boot:run -Dspring-boot.run.profiles=dev`
@@ -64,3 +66,6 @@ spring:
     hibernate:
       # H2 maps TEXT to CLOB, which trips Hibernate's schema validation; Flyway owns the schema anyway.
       ddl-auto: none
+app:
+  # Locally, content changes (photos, texts) must show on the next page load, not 10 minutes later.
+  content-cache-seconds: 0

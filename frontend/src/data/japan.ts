@@ -41,11 +41,11 @@ export const japan: Destination = {
       funFact: 'Kyoto has more than 1,600 Buddhist temples and about 400 Shinto shrines. It was spared from bombing in WWII because of its cultural value.',
       heroImageUrl: photo('japan', 'kyoto'),
       activities: [
-        { rank: 1, title: 'Fushimi Inari', description: 'Walk the thousands of torii gates at sunrise.', imageUrl: img('kyoto', 800) },
-        { rank: 2, title: 'Arashiyama Bamboo Grove and Tenryu-ji', description: 'Towering bamboo, then a Zen garden that is a UNESCO World Heritage site.', imageUrl: img('japanStreet', 800) },
-        { rank: 3, title: 'Gion at dusk', description: 'Stroll the lantern-lit streets to spot a geiko or maiko on her way to an appointment.', imageUrl: img('japanStreet', 800) },
-        { rank: 4, title: 'Kinkaku-ji, the Golden Pavilion', description: 'A temple covered in gold leaf, perfectly reflected in its mirror pond.', imageUrl: img('kyoto', 800) },
-        { rank: 5, title: 'A tea ceremony or a kaiseki dinner', description: 'Slow down with matcha in a tatami room, or a multi-course seasonal feast.', imageUrl: img('kyoto', 800) },
+        { rank: 1, title: 'Fushimi Inari', description: 'Walk the thousands of torii gates at sunrise.', imageUrl: photo('japan', 'kyoto-fushimi-inari', 800) },
+        { rank: 2, title: 'Arashiyama Bamboo Grove and Tenryu-ji', description: 'Towering bamboo, then a Zen garden that is a UNESCO World Heritage site.', imageUrl: photo('japan', 'kyoto-arashiyama-bamboo', 800) },
+        { rank: 3, title: 'Gion at dusk', description: 'Stroll the lantern-lit streets to spot a geiko or maiko on her way to an appointment.', imageUrl: photo('japan', 'kyoto-gion-at-dusk', 800) },
+        { rank: 4, title: 'Kinkaku-ji, the Golden Pavilion', description: 'A temple covered in gold leaf, perfectly reflected in its mirror pond.', imageUrl: photo('japan', 'kyoto-kinkaku-ji', 800) },
+        { rank: 5, title: 'A tea ceremony or a kaiseki dinner', description: 'Slow down with matcha in a tatami room, or a multi-course seasonal feast.', imageUrl: photo('japan', 'kyoto-tea-ceremony', 800) },
       ],
       gallery: [
         { url: img('kyoto', 1200), caption: 'Yasaka Pagoda' },

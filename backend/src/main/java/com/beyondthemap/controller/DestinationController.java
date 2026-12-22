@@ -5,6 +5,7 @@ import com.beyondthemap.dto.DestinationDtos.DestinationSummaryDto;
 import com.beyondthemap.dto.DestinationDtos.PlaceDto;
 import com.beyondthemap.model.TripInquiry.Lang;
 import com.beyondthemap.service.DestinationService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
@@ -21,12 +22,20 @@ import java.util.List;
 @RequestMapping("/api/destinations")
 public class DestinationController {
 
-    private static final CacheControl CACHE = CacheControl.maxAge(Duration.ofMinutes(10)).cachePublic();
-
     private final DestinationService service;
+    private final CacheControl cache;
 
-    public DestinationController(DestinationService service) {
+    /**
+     * cacheSeconds: how long browsers and proxies may keep a response (app.content-cache-seconds,
+     * 10 minutes by default). 0 means "always ask again", used by the dev profile so content edits
+     * show up right away.
+     */
+    public DestinationController(DestinationService service,
+                                 @Value("${app.content-cache-seconds:600}") long cacheSeconds) {
         this.service = service;
+        this.cache = cacheSeconds > 0
+                ? CacheControl.maxAge(Duration.ofSeconds(cacheSeconds)).cachePublic()
+                : CacheControl.noCache();
     }
 
     @GetMapping
@@ -50,7 +59,7 @@ public class DestinationController {
 
     // The language is part of the URL (?lang=), so caches keep the versions apart without Vary.
     // Content-Language says which language was asked for; untranslated fields are still English.
-    private static ResponseEntity.BodyBuilder ok(Lang lang) {
-        return ResponseEntity.ok().cacheControl(CACHE).header(HttpHeaders.CONTENT_LANGUAGE, lang.code());
+    private ResponseEntity.BodyBuilder ok(Lang lang) {
+        return ResponseEntity.ok().cacheControl(cache).header(HttpHeaders.CONTENT_LANGUAGE, lang.code());
     }
 }
