@@ -22,11 +22,11 @@ export const japan: Destination = {
       funFact: 'Tokyo has more Michelin-starred restaurants than any other city in the world - and some of them are tiny counters with fewer than 10 seats.',
       heroImageUrl: photo('japan', 'tokyo'),
       activities: [
-        { rank: 1, title: 'Shibuya Crossing at night', description: 'Watch up to 3,000 people cross at once from the Shibuya Sky rooftop, then join the scramble yourself.', imageUrl: img('tokyo', 800) },
-        { rank: 2, title: 'Senso-ji at sunrise', description: 'Tokyo\'s oldest temple in Asakusa, calm and golden before the crowds arrive.', imageUrl: img('japanStreet', 800) },
-        { rank: 3, title: 'Tsukiji Outer Market breakfast', description: 'Tamagoyaki, fresh sushi and grilled scallops eaten standing at the stalls.', imageUrl: img('japanStreet', 800) },
-        { rank: 4, title: 'teamLab Planets', description: 'Walk barefoot through water and mirrored rooms in an immersive digital art museum.', imageUrl: img('tokyo', 800) },
-        { rank: 5, title: 'Day trip to Mt Fuji / Hakone', description: 'Hot springs, a pirate ship on Lake Ashi and - on a clear day - Fuji in full view.', imageUrl: img('fuji', 800) },
+        { rank: 1, title: 'Shibuya Crossing at night', description: 'Watch up to 3,000 people cross at once from the Shibuya Sky rooftop, then join the scramble yourself.', imageUrl: photo('japan', 'tokyo-shibuya-crossing', 800) },
+        { rank: 2, title: 'Senso-ji at sunrise', description: 'Tokyo\'s oldest temple in Asakusa, calm and golden before the crowds arrive.', imageUrl: photo('japan', 'tokyo-senso-ji', 800) },
+        { rank: 3, title: 'Tsukiji Outer Market breakfast', description: 'Tamagoyaki, fresh sushi and grilled scallops eaten standing at the stalls.', imageUrl: photo('japan', 'tokyo-tsukiji-market', 800) },
+        { rank: 4, title: 'teamLab Planets', description: 'Walk barefoot through water and mirrored rooms in an immersive digital art museum.', imageUrl: photo('japan', 'tokyo-teamlab-planets', 800) },
+        { rank: 5, title: 'Day trip to Mt Fuji / Hakone', description: 'Hot springs, a pirate ship on Lake Ashi and - on a clear day - Fuji in full view.', imageUrl: photo('japan', 'tokyo-mt-fuji-day-trip', 800) },
       ],
       gallery: [
         { url: img('tokyo', 1200), caption: 'Tokyo skyline' },
