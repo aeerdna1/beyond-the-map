@@ -34,3 +34,12 @@ export const IMG = {
 } as const;
 
 export const img = (key: keyof typeof IMG, w?: number) => unsplash(IMG[key], w);
+
+// Own photos live in frontend/public/images/<folder>/<name>-<width>.jpg, each saved at
+// 1600 px (page hero) and 800 px (cards). Vite copies public/ to the site root as-is.
+export type PhotoWidth = 1600 | 800;
+export const photo = (folder: string, name: string, w: PhotoWidth = 1600) =>
+  `/images/${folder}/${name}-${w}.jpg`;
+
+/** Card-size (800 px) version of a hero image URL, for both Unsplash and own photos. */
+export const thumb = (url: string) => url.replace('w=1600', 'w=800').replace(/-1600\.jpg$/, '-800.jpg');

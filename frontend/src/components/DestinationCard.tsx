@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import type { DestinationSummary } from '../types';
 import { useT } from '../i18n';
+import { thumb } from '../data/img';
 
 export default function DestinationCard({ d, index = 0 }: { d: DestinationSummary; index?: number }) {
   const t = useT();
@@ -15,7 +16,7 @@ export default function DestinationCard({ d, index = 0 }: { d: DestinationSummar
       <Link to={`/destinations/${d.slug}`} className="card group block h-full">
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
-            src={d.heroImageUrl.replace('w=1600', 'w=800')}
+            src={thumb(d.heroImageUrl)}
             alt={d.name}
             loading="lazy"
             className="h-full w-full object-cover transition duration-700 group-hover:scale-110"

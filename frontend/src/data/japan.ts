@@ -1,5 +1,5 @@
 import type { Destination } from '../types';
-import { img } from './img';
+import { img, photo } from './img';
 
 export const japan: Destination = {
   slug: 'japan',
@@ -20,7 +20,7 @@ export const japan: Destination = {
       name: 'Tokyo',
       description: 'A city of 14 million that still feels like a collection of small neighbourhoods, each with its own personality.',
       funFact: 'Tokyo has more Michelin-starred restaurants than any other city in the world - and some of them are tiny counters with fewer than 10 seats.',
-      heroImageUrl: img('tokyo'),
+      heroImageUrl: photo('japan', 'tokyo'),
       activities: [
         { rank: 1, title: 'Shibuya Crossing at night', description: 'Watch up to 3,000 people cross at once from the Shibuya Sky rooftop, then join the scramble yourself.', imageUrl: img('tokyo', 800) },
         { rank: 2, title: 'Senso-ji at sunrise', description: 'Tokyo\'s oldest temple in Asakusa, calm and golden before the crowds arrive.', imageUrl: img('japanStreet', 800) },
@@ -39,7 +39,7 @@ export const japan: Destination = {
       name: 'Kyoto',
       description: 'The old imperial capital: wooden machiya houses, moss gardens and lanterns glowing in narrow lanes.',
       funFact: 'Kyoto has more than 1,600 Buddhist temples and about 400 Shinto shrines. It was spared from bombing in WWII because of its cultural value.',
-      heroImageUrl: img('kyoto'),
+      heroImageUrl: photo('japan', 'kyoto'),
       activities: [
         { rank: 1, title: 'Fushimi Inari', description: 'Walk the thousands of torii gates at sunrise.', imageUrl: img('kyoto', 800) },
         { rank: 2, title: 'Arashiyama Bamboo Grove and Tenryu-ji', description: 'Towering bamboo, then a Zen garden that is a UNESCO World Heritage site.', imageUrl: img('japanStreet', 800) },
@@ -57,7 +57,7 @@ export const japan: Destination = {
       name: 'Osaka',
       description: 'Japan\'s kitchen: loud, friendly and obsessed with street food.',
       funFact: 'Osaka\'s unofficial motto is "kuidaore" - eat until you drop.',
-      heroImageUrl: img('japanStreet'),
+      heroImageUrl: photo('japan', 'osaka'),
       activities: [
         { rank: 1, title: 'Dotonbori street food crawl', description: 'Takoyaki, okonomiyaki and kushikatsu under the famous Glico running man sign.', imageUrl: img('japanStreet', 800) },
         { rank: 2, title: 'Osaka Castle', description: 'Climb the castle for city views and walk the moats lined with cherry trees.', imageUrl: img('kyoto', 800) },
@@ -72,7 +72,7 @@ export const japan: Destination = {
       name: 'Okinawa',
       description: 'Japan\'s tropical side: turquoise water, coral reefs and a laid-back island culture.',
       funFact: 'Okinawa is one of the world\'s "Blue Zones", with one of the highest numbers of centenarians on Earth.',
-      heroImageUrl: img('landscape'),
+      heroImageUrl: photo('japan', 'okinawa'),
       activities: [
         { rank: 1, title: 'Snorkel the Kerama Islands', description: 'Some of the clearest water in the world, with sea turtles as company.', imageUrl: img('landscape', 800) },
         { rank: 2, title: 'Churaumi Aquarium', description: 'Whale sharks gliding past one of the largest aquarium windows anywhere.', imageUrl: img('lake', 800) },
@@ -87,7 +87,7 @@ export const japan: Destination = {
       name: 'Hokkaido',
       description: 'Japan\'s wild north: powder snow, lavender fields and steaming hot springs.',
       funFact: 'Hokkaido\'s Niseko gets around 15 metres of snow a season - some of the lightest powder on the planet.',
-      heroImageUrl: img('mountains'),
+      heroImageUrl: photo('japan', 'hokkaido'),
       activities: [
         { rank: 1, title: 'Ski or snowboard Niseko', description: 'World-famous powder with Mt Yotei rising behind the slopes.', imageUrl: img('mountains', 800) },
         { rank: 2, title: 'Sapporo Snow Festival', description: 'Giant ice sculptures every February.', imageUrl: img('mountains', 800) },

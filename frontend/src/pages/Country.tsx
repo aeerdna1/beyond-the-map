@@ -7,6 +7,7 @@ import { useDestination, useTitle } from '../hooks/useData';
 import { travelConditionsUrl } from '../data/travelConditions';
 import { currencyName, localCurrency } from '../data/currencies';
 import { localInfo } from '../data/localInfo';
+import { thumb } from '../data/img';
 import { useLang, useT } from '../i18n';
 
 export default function Country() {
@@ -105,7 +106,7 @@ export default function Country() {
             >
               <Link to={`/destinations/${d.slug}/${p.slug}`} className="card group block h-full">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <img src={p.heroImageUrl.replace('w=1600', 'w=800')} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                  <img src={thumb(p.heroImageUrl)} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-plum/75 to-transparent" />
                   <h3 className="absolute bottom-4 left-4 text-2xl font-bold text-white">{p.name}</h3>
                   {!p.activities.length && (
