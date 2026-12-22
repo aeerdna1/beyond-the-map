@@ -212,6 +212,24 @@ const INFO: Record<string, LocalInfo> = {
       ro: 'Obligatoriu: Coreea de Sud acceptă doar permisul de conducere internațional (formatul Geneva 1949) împreună cu permisul național - firmele de închirieri nu îți dau mașina fără el.',
     },
   },
+  kenya: {
+    dish: { en: 'Nyama choma (grilled meat) with ugali and kachumbari', ro: 'Nyama choma (carne la grătar) cu ugali și kachumbari' },
+    spices: { en: 'Pilau masala, cumin, cardamom, cloves, coconut on the coast', ro: 'Pilau masala, chimion, cardamom, cuișoare, nucă de cocos pe coastă' },
+    driving: 'left',
+    permit: {
+      en: 'Recommended: a foreign licence in English is valid for a short stay, but most rental companies ask for an International Driving Permit as well. On safari you are usually driven by a guide, so you rarely need to drive yourself.',
+      ro: 'Recomandat: un permis străin în limba engleză este valabil pentru o ședere scurtă, dar majoritatea firmelor de închirieri cer și permisul de conducere internațional. În safari te conduce de obicei un ghid, așa că rareori trebuie să conduci tu.',
+    },
+  },
+  bahamas: {
+    dish: { en: 'Conch salad and cracked conch', ro: 'Salată de scoici conch și cracked conch (conch prăjit)' },
+    spices: { en: 'Goat pepper (hot chilli), lime, thyme, allspice', ro: 'Ardei iute goat pepper, lime, cimbru, ienibahar' },
+    driving: 'left',
+    permit: {
+      en: 'Recommended: a foreign licence is valid for up to 3 months, but a licence that is not in English is best backed by an International Driving Permit, which some rental companies ask for.',
+      ro: 'Recomandat: un permis străin este valabil până la 3 luni, dar unul care nu este în limba engleză e bine să fie însoțit de permisul de conducere internațional, pe care unele firme de închirieri îl cer.',
+    },
+  },
 };
 
 /** Local food and driving info of a destination, or undefined when none is known. */

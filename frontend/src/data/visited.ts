@@ -74,6 +74,7 @@ export const VISITED_COUNTRIES: VisitedCountry[] = [
   asia('KR', '410', 'South Korea', 127.8, 36.4),
   africa('MA', '504', 'Morocco', -6.5, 32),
   africa('EG', '818', 'Egypt', 30, 26.5),
+  africa('KE', '404', 'Kenya', 37.9, 0.2),
   northAmerica('US', '840', 'USA', -98.5, 39.5),
   northAmerica('DO', '214', 'Dominican Republic', -70.5, 18.8),
   northAmerica('BS', '044', 'Bahamas', -77.4, 24.5),

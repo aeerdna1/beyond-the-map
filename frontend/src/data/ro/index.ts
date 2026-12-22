@@ -23,6 +23,8 @@ import { dominicanRepublic } from './dominicanRepublic';
 import { austria } from './austria';
 import { sriLanka } from './sriLanka';
 import { southKorea } from './southKorea';
+import { kenya } from './kenya';
+import { bahamas } from './bahamas';
 
 /**
  * Romanian destination content, keyed by destination slug. A destination that is not listed
@@ -55,4 +57,6 @@ export const ro: Record<string, DestinationTranslation> = {
   austria,
   'sri-lanka': sriLanka,
   'south-korea': southKorea,
+  kenya,
+  bahamas,
 };

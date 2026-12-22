@@ -38,6 +38,8 @@ const CURRENCIES: Record<string, LocalCurrency> = {
   austria: { code: 'EUR', name: 'Euro', symbol: '€' },
   'sri-lanka': { code: 'LKR', name: 'Sri Lankan rupee', symbol: 'Rs' },
   'south-korea': { code: 'KRW', name: 'South Korean won', symbol: '₩' },
+  kenya: { code: 'KES', name: 'Kenyan shilling', symbol: 'KSh' },
+  bahamas: { code: 'BSD', name: 'Bahamian dollar', symbol: 'B$' },
 };
 
 /** Local currency of a destination, or undefined when none is known. */

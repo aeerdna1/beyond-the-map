@@ -20,6 +20,8 @@ import { dominicanRepublic } from './dominicanRepublic';
 import { austria } from './austria';
 import { sriLanka } from './sriLanka';
 import { southKorea } from './southKorea';
+import { kenya } from './kenya';
+import { bahamas } from './bahamas';
 
 // Every destination now has its own file with full content (same shape as japan.ts).
 // This list only fixes the display order after Japan, Iceland and Morocco.
@@ -27,4 +29,5 @@ import { southKorea } from './southKorea';
 export const others: Destination[] = [
   thailand, bali, malaysia, singapore, hawaii, egypt, italy, norway, argentina, chile, france, portugal,
   switzerland, israel, usa, oman, spain, dominicanRepublic, austria, sriLanka, southKorea,
+  kenya, bahamas,
 ];

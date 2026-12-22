@@ -44,7 +44,7 @@ class ApiIntegrationTest {
     void listsAllSeededDestinations() throws Exception {
         mvc.perform(get("/api/destinations"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(24)))
+                .andExpect(jsonPath("$", hasSize(26)))
                 .andExpect(jsonPath("$[0].slug").value("japan"))
                 .andExpect(jsonPath("$[0].placeCount").value(5))
                 .andExpect(jsonPath("$[0].vibes", contains("Culture", "Nature")));
@@ -68,7 +68,7 @@ class ApiIntegrationTest {
         mvc.perform(get("/api/destinations").param("lang", "ro"))
                 .andExpect(status().isOk())
                 .andExpect(header().string("Content-Language", "ro"))
-                .andExpect(jsonPath("$", hasSize(24)))
+                .andExpect(jsonPath("$", hasSize(26)))
                 .andExpect(jsonPath("$[0].slug").value("japan"))
                 .andExpect(jsonPath("$[0].name").value("Japonia"))
                 .andExpect(jsonPath("$[0].tagline", startsWith("Nopți de neon")))
@@ -82,6 +82,8 @@ class ApiIntegrationTest {
                 .andExpect(jsonPath("$[21].slug").value("austria"))
                 .andExpect(jsonPath("$[22].slug").value("sri-lanka"))
                 .andExpect(jsonPath("$[23].name").value("Coreea de Sud"))
+                .andExpect(jsonPath("$[24].slug").value("kenya"))
+                .andExpect(jsonPath("$[25].name").value("Bahamas"))
                 // Language-independent fields are untouched.
                 .andExpect(jsonPath("$[0].vibes", contains("Culture", "Nature")))
                 .andExpect(jsonPath("$[0].placeCount").value(5));
