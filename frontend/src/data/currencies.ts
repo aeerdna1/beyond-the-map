@@ -35,6 +35,9 @@ const CURRENCIES: Record<string, LocalCurrency> = {
   oman: { code: 'OMR', name: 'Omani rial', symbol: 'ر.ع.' },
   spain: { code: 'EUR', name: 'Euro', symbol: '€' },
   'dominican-republic': { code: 'DOP', name: 'Dominican peso', symbol: 'RD$' },
+  austria: { code: 'EUR', name: 'Euro', symbol: '€' },
+  'sri-lanka': { code: 'LKR', name: 'Sri Lankan rupee', symbol: 'Rs' },
+  'south-korea': { code: 'KRW', name: 'South Korean won', symbol: '₩' },
 };
 
 /** Local currency of a destination, or undefined when none is known. */

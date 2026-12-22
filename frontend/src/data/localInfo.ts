@@ -189,6 +189,29 @@ const INFO: Record<string, LocalInfo> = {
       ro: 'Poate fi cerut: permisul național este valabil în primele 30 de zile. Pentru șederi mai lungi sau dacă firma de închirieri îl cere, ai nevoie de permisul de conducere internațional.',
     },
   },
+  austria: {
+    dish: { en: 'Wiener Schnitzel', ro: 'Wiener Schnitzel (șnițel vienez)' },
+    spices: { en: 'Caraway, sweet paprika, marjoram, horseradish', ro: 'Chimen, boia dulce, maghiran, hrean' },
+    driving: 'right',
+  },
+  'sri-lanka': {
+    dish: { en: 'Rice and curry', ro: 'Orez cu curry' },
+    spices: { en: 'Ceylon cinnamon, curry leaves, roasted curry powder, chilli, coconut', ro: 'Scorțișoară de Ceylon, frunze de curry, curry prăjit, ardei iute, nucă de cocos' },
+    driving: 'left',
+    permit: {
+      en: 'Required: an International Driving Permit is not enough on its own - Sri Lanka asks foreign drivers for a temporary local permit, issued by the Department of Motor Traffic or arranged by the rental company. Most visitors hire a car with a driver or use tuk-tuks and trains instead.',
+      ro: 'Obligatoriu: permisul de conducere internațional nu este suficient singur - Sri Lanka cere șoferilor străini un permis local temporar, eliberat de Departamentul de Circulație sau obținut prin firma de închirieri. Majoritatea turiștilor închiriază o mașină cu șofer sau folosesc tuk-tuk-uri și trenuri.',
+    },
+  },
+  'south-korea': {
+    dish: { en: 'Korean BBQ (samgyeopsal) with kimchi', ro: 'Grătar coreean (samgyeopsal) cu kimchi' },
+    spices: { en: 'Gochujang, gochugaru chilli flakes, garlic, sesame oil, ginger', ro: 'Gochujang, fulgi de ardei gochugaru, usturoi, ulei de susan, ghimbir' },
+    driving: 'right',
+    permit: {
+      en: 'Required: South Korea only accepts an International Driving Permit (1949 Geneva format) together with your national licence - rental companies will not give you a car without it.',
+      ro: 'Obligatoriu: Coreea de Sud acceptă doar permisul de conducere internațional (formatul Geneva 1949) împreună cu permisul național - firmele de închirieri nu îți dau mașina fără el.',
+    },
+  },
 };
 
 /** Local food and driving info of a destination, or undefined when none is known. */
