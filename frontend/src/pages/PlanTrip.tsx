@@ -22,6 +22,7 @@ export default function PlanTrip() {
         <p className="font-medium uppercase tracking-widest text-coral">{pt.kicker}</p>
         <h1 className="mt-2 text-5xl font-bold">{pt.title}</h1>
         <p className="mt-3 text-lg text-plum/75">{pt.intro}</p>
+        <p className="mt-2 text-lg text-plum/75">{pt.introRequest}</p>
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_320px]">

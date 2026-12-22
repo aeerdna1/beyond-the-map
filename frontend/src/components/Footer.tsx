@@ -15,6 +15,7 @@ export default function Footer() {
           <p className="mb-3 font-semibold text-white">{t.footer.explore}</p>
           <ul className="space-y-2 text-sm">
             <li><Link className="hover:text-amber" to="/destinations">{t.nav.destinations}</Link></li>
+            <li><Link className="hover:text-amber" to="/packages">{t.nav.packages}</Link></li>
             <li><Link className="hover:text-amber" to="/about">{t.nav.about}</Link></li>
             <li><Link className="hover:text-amber" to="/plan-my-trip">{t.nav.planTrip}</Link></li>
             <li><Link className="hover:text-amber" to="/privacy">{t.footer.privacy}</Link></li>

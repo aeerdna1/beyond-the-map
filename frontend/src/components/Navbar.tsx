@@ -31,6 +31,7 @@ export default function Navbar() {
   const LINKS = [
     { to: '/', label: t.nav.home },
     { to: '/destinations', label: t.nav.destinations },
+    { to: '/packages', label: t.nav.packages },
     { to: '/about', label: t.nav.about },
   ];
   const [open, setOpen] = useState(false);

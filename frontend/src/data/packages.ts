@@ -1,0 +1,49 @@
+// Travel packages with estimated prices, shown on the "Travel packages" page (/packages).
+//
+// Only the numbers and the included services live here; every text (group titles, package
+// names, service names) is in i18n/en.ts and i18n/ro.ts under `packages`, so each language
+// must provide them. Package names are shared by tier, so a new group reuses the existing
+// "complete" / "itinerary" names. To add a region or trip length: add a group below and its
+// title/duration to `packages.groups` in both language files (TypeScript reports the missing ones).
+
+/** Services a package can include, in the order they are listed on every card. */
+export const FEATURES = ['itinerary', 'flights', 'accommodation', 'food', 'assistance'] as const;
+export type Feature = (typeof FEATURES)[number];
+
+/** Package level; the name shown on the card comes from `packages.names[tier]`. */
+export type PackageTier = 'full' | 'essential';
+export type PackageGroupId = 'europe-short' | 'europe-long';
+
+export interface TravelPackage {
+  tier: PackageTier;
+  /** Estimated price in euro. */
+  price: number;
+  includes: Feature[];
+  /** Highlighted card with a badge. */
+  featured?: boolean;
+}
+
+export interface PackageGroup {
+  id: PackageGroupId;
+  packages: TravelPackage[];
+}
+
+const FULL: Feature[] = ['itinerary', 'flights', 'accommodation', 'food', 'assistance'];
+const ESSENTIAL: Feature[] = ['itinerary', 'food', 'assistance'];
+
+export const PACKAGE_GROUPS: PackageGroup[] = [
+  {
+    id: 'europe-short',
+    packages: [
+      { tier: 'full', price: 89.99, includes: FULL, featured: true },
+      { tier: 'essential', price: 59.99, includes: ESSENTIAL },
+    ],
+  },
+  {
+    id: 'europe-long',
+    packages: [
+      { tier: 'full', price: 139.99, includes: FULL, featured: true },
+      { tier: 'essential', price: 109.99, includes: ESSENTIAL },
+    ],
+  },
+];

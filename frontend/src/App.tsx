@@ -15,6 +15,7 @@ const Country = lazy(() => import('./pages/Country'));
 const PlacePage = lazy(() => import('./pages/Place'));
 const About = lazy(() => import('./pages/About'));
 const PlanTrip = lazy(() => import('./pages/PlanTrip'));
+const Packages = lazy(() => import('./pages/Packages'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 // Not linked from the site. Its own file, so visitors never download the admin code.
@@ -86,6 +87,7 @@ export default function App() {
                 <Route path="/destinations/:slug" element={<Country />} />
                 <Route path="/destinations/:slug/:placeSlug" element={<PlacePage />} />
                 <Route path="/about" element={<About />} />
+                <Route path="/packages" element={<Packages />} />
                 <Route path="/plan-my-trip" element={<PlanTrip />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/admin" element={<Admin />} />

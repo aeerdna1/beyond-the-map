@@ -1,4 +1,5 @@
 import type { Region, Vibe } from '../types';
+import type { Feature, PackageGroupId, PackageTier } from '../data/packages';
 
 // Fixed-length lists, so a translation with a missing item fails the build too.
 type Step = { title: string; text: string };
@@ -20,6 +21,7 @@ const en = {
     home: 'Home',
     destinations: 'Destinations',
     about: 'About me',
+    packages: 'Packages',
     planTrip: 'Plan my trip',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -168,11 +170,35 @@ const en = {
     kicker: 'Plan my trip',
     title: "Let's craft your journey",
     intro:
-      "Tell me a little about the trip you're dreaming of. I can help you build a day-by-day itinerary, find flights, accommodation and restaurants, and plan it all around your food cravings - just send me a request and I'll reply within 48-72 hours with ideas and next steps.",
+      "Tell me a little about the trip you're dreaming of. I can help you build a day-by-day itinerary, find flights, accommodation and restaurants, and plan it all around your food cravings.",
+    introRequest: "Send me a request and I'll reply within 48-72 hours with next steps.",
     talkDirect: 'Prefer to talk directly?',
     chat: 'Chat with me',
     phone: 'Phone',
     email: 'Email',
+  },
+  packages: {
+    kicker: 'Choose your adventure',
+    title: 'Travel packages',
+    intro: 'You bring the dream, I draw the road - day by day, flavour by flavour.',
+    groups: {
+      'europe-short': { title: 'Europe', duration: 'Trips of up to 7 days' },
+      'europe-long': { title: 'Europe', duration: 'Trips of 7-14 days' },
+    } as Record<PackageGroupId, { title: string; duration: string }>,
+    names: { full: 'Complete package', essential: 'Itinerary package' } as Record<PackageTier, string>,
+    features: {
+      itinerary: 'Complete day-by-day itinerary with activities',
+      flights: 'Flight ticket booking',
+      accommodation: 'Accommodation management',
+      food: 'Food recommendations',
+      assistance: 'Assistance during the whole trip',
+    } as Record<Feature, string>,
+    estimated: 'estimated price / trip',
+    featured: 'Most complete',
+    included: 'Included',
+    notIncluded: 'Not included',
+    choose: 'Request this package ✈',
+    note: 'Prices are estimates for the planning service only and do not include the cost of flights, accommodation or activities. Send me a request and I will confirm the final price for your trip.',
   },
   form: {
     name: 'Your name *',
