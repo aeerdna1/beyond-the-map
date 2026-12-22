@@ -190,6 +190,7 @@ const ro: Dict = {
       itinerary: 'Itinerariu complet pe zile, cu activități',
       flights: 'Rezervarea biletelor de avion',
       accommodation: 'Gestionarea cazărilor',
+      requirements: 'Toate cerințele de călătorie (vize, formulare de intrare, documente) - le caut și mă ocup de ele pentru tine',
       food: 'Recomandări culinare',
       assistance: 'Asistență pe toată durata excursiei',
     },
@@ -198,7 +199,7 @@ const ro: Dict = {
     included: 'Inclus',
     notIncluded: 'Nu este inclus',
     choose: 'Cere acest pachet ✈',
-    note: 'Prețurile sunt estimative și acoperă doar serviciul de planificare, fără costul biletelor de avion, al cazării sau al activităților. Trimite-mi o cerere și îți confirm prețul final pentru călătoria ta.',
+    note: 'Prețurile sunt estimative și acoperă doar serviciul de planificare, fără costul biletelor de avion, al cazării, al activităților sau al taxelor de viză. Trimite-mi o cerere și îți confirm prețul final pentru călătoria ta.',
   },
   form: {
     name: 'Numele tău *',

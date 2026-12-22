@@ -192,6 +192,7 @@ const en = {
       itinerary: 'Complete day-by-day itinerary with activities',
       flights: 'Flight ticket booking',
       accommodation: 'Accommodation management',
+      requirements: 'All travel requirements (visas, entry forms, documents) - research and handle them for you',
       food: 'Food recommendations',
       assistance: 'Assistance during the whole trip',
     } as Record<Feature, string>,
@@ -200,7 +201,7 @@ const en = {
     included: 'Included',
     notIncluded: 'Not included',
     choose: 'Request this package ✈',
-    note: 'Prices are estimates for the planning service only and do not include the cost of flights, accommodation or activities. Send me a request and I will confirm the final price for your trip.',
+    note: 'Prices are estimates for the planning service only and do not include the cost of flights, accommodation, activities or visa fees. Send me a request and I will confirm the final price for your trip.',
   },
   form: {
     name: 'Your name *',

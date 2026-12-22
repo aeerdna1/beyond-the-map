@@ -7,7 +7,7 @@
 // title/duration to `packages.groups` in both language files (TypeScript reports the missing ones).
 
 /** Services a package can include, in the order they are listed on every card. */
-export const FEATURES = ['itinerary', 'flights', 'accommodation', 'food', 'assistance'] as const;
+export const FEATURES = ['itinerary', 'flights', 'accommodation', 'food', 'assistance', 'requirements'] as const;
 export type Feature = (typeof FEATURES)[number];
 
 /** Package level; the name shown on the card comes from `packages.names[tier]`. */
@@ -28,8 +28,8 @@ export interface PackageGroup {
   packages: TravelPackage[];
 }
 
-const FULL: Feature[] = ['itinerary', 'flights', 'accommodation', 'food', 'assistance'];
-const ESSENTIAL: Feature[] = ['itinerary', 'food', 'assistance'];
+const FULL: Feature[] = ['itinerary', 'flights', 'accommodation', 'food', 'assistance', 'requirements'];
+const ESSENTIAL: Feature[] = ['itinerary', 'food', 'assistance', 'requirements'];
 
 export const PACKAGE_GROUPS: PackageGroup[] = [
   {
