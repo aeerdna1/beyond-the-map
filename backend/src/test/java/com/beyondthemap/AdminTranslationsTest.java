@@ -79,7 +79,8 @@ class AdminTranslationsTest {
                 .andExpect(jsonPath("$.tagline", startsWith("Nopți de neon")))
                 // Keyed by place slug, activity rank and gallery position, like src/data/ro/japan.ts.
                 .andExpect(jsonPath("$.places.kyoto.activities.2.title").value("Pădurea de bambus Arashiyama și Tenryu-ji"))
-                .andExpect(jsonPath("$.places.kyoto.gallery", contains("Pagoda Yasaka", "Felinare în Gion")))
+                .andExpect(jsonPath("$.places.kyoto.gallery", contains(nullValue(), nullValue(), is("Pădurea de bambus Arashiyama"),
+                        is("Gion la apus"), is("Kinkaku-ji, Pavilionul de Aur"), is("Ceremonia ceaiului"))))
                 // Names that stay English are left out, not sent as null.
                 .andExpect(jsonPath("$.places.tokyo.name").doesNotExist())
                 .andExpect(jsonPath("$.places.tokyo.activities.4.title").doesNotExist())
@@ -100,7 +101,7 @@ class AdminTranslationsTest {
         // First caption back to English (null), second one changed.
         ArrayNode gallery = kyoto.putArray("gallery");
         gallery.addNull();
-        gallery.add("Felinare noaptea în Gion");
+        gallery.add("Porțile torii din Fushimi Inari");
 
         mvc.perform(put(JAPAN_RO).with(httpBasic("admin", "change-me"))
                         .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(body)))
@@ -108,7 +109,7 @@ class AdminTranslationsTest {
                 .andExpect(jsonPath("$.tagline").value("Tagline nou"))
                 .andExpect(jsonPath("$.places.tokyo").doesNotExist())
                 .andExpect(jsonPath("$.places.kyoto.name").value("Kioto"))
-                .andExpect(jsonPath("$.places.kyoto.gallery", contains(nullValue(), is("Felinare noaptea în Gion"))));
+                .andExpect(jsonPath("$.places.kyoto.gallery", contains(nullValue(), is("Porțile torii din Fushimi Inari"))));
 
         // The public API shows the edit, with English wherever the translation is now empty.
         mvc.perform(get("/api/destinations/japan").param("lang", "ro"))
@@ -119,7 +120,8 @@ class AdminTranslationsTest {
                 .andExpect(jsonPath("$.places[0].description", startsWith("A city of")))
                 .andExpect(jsonPath("$.places[1].name").value("Kioto"));
         mvc.perform(get("/api/destinations/japan/places/kyoto").param("lang", "ro"))
-                .andExpect(jsonPath("$.gallery[*].caption", contains("Yasaka Pagoda", "Felinare noaptea în Gion")))
+                .andExpect(jsonPath("$.gallery[*].caption", contains("Kyoto", "Porțile torii din Fushimi Inari",
+                        "Arashiyama Bamboo Grove", "Gion at dusk", "Kinkaku-ji, the Golden Pavilion", "Tea ceremony")))
                 .andExpect(jsonPath("$.activities[1].title").value("Pădurea de bambus Arashiyama și Tenryu-ji"));
 
         // Other destinations keep every translation row.
@@ -136,7 +138,7 @@ class AdminTranslationsTest {
                  "places":{
                    "atlantis":{"description":"No such place"},
                    "kyoto":{"name":"%s","activities":{"9":{"title":"No such rank"}},
-                            "gallery":["a","b","c"]}}}
+                            "gallery":["a","b","c","d","e","f","g"]}}}
                 """.formatted(longName);
         mvc.perform(put(JAPAN_RO).with(httpBasic("admin", "change-me"))
                         .contentType(MediaType.APPLICATION_JSON).content(body))
@@ -144,7 +146,7 @@ class AdminTranslationsTest {
                 .andExpect(jsonPath("$.problems", hasSize(4)))
                 .andExpect(jsonPath("$.problems", hasItem(containsString("no place with slug \"atlantis\""))))
                 .andExpect(jsonPath("$.problems", hasItem(containsString("no activity with rank 9"))))
-                .andExpect(jsonPath("$.problems", hasItem(containsString("3 gallery captions"))))
+                .andExpect(jsonPath("$.problems", hasItem(containsString("7 gallery captions"))))
                 .andExpect(jsonPath("$.problems", hasItem(containsString("name is 201 characters (max 200)"))));
 
         assertThat(json.readTree(getJson(JAPAN_RO))).isEqualTo(json.readTree(before));

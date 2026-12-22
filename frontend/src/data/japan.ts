@@ -29,9 +29,12 @@ export const japan: Destination = {
         { rank: 5, title: 'Day trip to Mt Fuji / Hakone', description: 'Hot springs, a pirate ship on Lake Ashi and - on a clear day - Fuji in full view.', imageUrl: photo('japan', 'tokyo-mt-fuji-day-trip', 800) },
       ],
       gallery: [
-        { url: img('tokyo', 1200), caption: 'Tokyo skyline' },
-        { url: img('japanStreet', 1200), caption: 'Evening lanterns' },
-        { url: img('fuji', 1200), caption: 'Mt Fuji from Chureito Pagoda' },
+        { url: photo('japan', 'tokyo'), caption: 'Tokyo' },
+        { url: photo('japan', 'tokyo-shibuya-crossing', 800), caption: 'Shibuya Crossing at night' },
+        { url: photo('japan', 'tokyo-senso-ji', 800), caption: 'Senso-ji at sunrise' },
+        { url: photo('japan', 'tokyo-tsukiji-market', 800), caption: 'Tsukiji Outer Market' },
+        { url: photo('japan', 'tokyo-teamlab-planets', 800), caption: 'teamLab Planets' },
+        { url: photo('japan', 'tokyo-mt-fuji-day-trip', 800), caption: 'Mt Fuji' },
       ],
     },
     {
@@ -48,8 +51,12 @@ export const japan: Destination = {
         { rank: 5, title: 'A tea ceremony or a kaiseki dinner', description: 'Slow down with matcha in a tatami room, or a multi-course seasonal feast.', imageUrl: photo('japan', 'kyoto-tea-ceremony', 800) },
       ],
       gallery: [
-        { url: img('kyoto', 1200), caption: 'Yasaka Pagoda' },
-        { url: img('japanStreet', 1200), caption: 'Lanterns in Gion' },
+        { url: photo('japan', 'kyoto'), caption: 'Kyoto' },
+        { url: photo('japan', 'kyoto-fushimi-inari', 800), caption: 'Fushimi Inari' },
+        { url: photo('japan', 'kyoto-arashiyama-bamboo', 800), caption: 'Arashiyama Bamboo Grove' },
+        { url: photo('japan', 'kyoto-gion-at-dusk', 800), caption: 'Gion at dusk' },
+        { url: photo('japan', 'kyoto-kinkaku-ji', 800), caption: 'Kinkaku-ji, the Golden Pavilion' },
+        { url: photo('japan', 'kyoto-tea-ceremony', 800), caption: 'Tea ceremony' },
       ],
     },
     {
@@ -65,7 +72,14 @@ export const japan: Destination = {
         { rank: 4, title: 'Day trip to Nara', description: 'Bow to the friendly deer and see the giant Buddha in Todai-ji.', imageUrl: photo('japan', 'osaka-nara-day-trip', 800) },
         { rank: 5, title: 'Umeda Sky Building at sunset', description: 'An open-air "floating garden" observatory 173 m above the city.', imageUrl: photo('japan', 'osaka-umeda-sky-building', 800) },
       ],
-      gallery: [{ url: img('japanStreet', 1200), caption: 'Osaka by night' }],
+      gallery: [
+        { url: photo('japan', 'osaka'), caption: 'Osaka' },
+        { url: photo('japan', 'osaka-dotonbori', 800), caption: 'Dotonbori street food' },
+        { url: photo('japan', 'osaka-castle', 800), caption: 'Osaka Castle' },
+        { url: photo('japan', 'osaka-kuromon-market', 800), caption: 'Kuromon Market' },
+        { url: photo('japan', 'osaka-nara-day-trip', 800), caption: 'Nara' },
+        { url: photo('japan', 'osaka-umeda-sky-building', 800), caption: 'Umeda Sky Building at sunset' },
+      ],
     },
     {
       slug: 'okinawa',
@@ -80,7 +94,14 @@ export const japan: Destination = {
         { rank: 4, title: 'Kouri Island bridge drive', description: 'A two-kilometre bridge floating over turquoise shallows.', imageUrl: photo('japan', 'okinawa-kouri-bridge', 800) },
         { rank: 5, title: 'Okinawan home cooking', description: 'Goya champuru and purple sweet potato - the longevity diet.', imageUrl: photo('japan', 'okinawa-home-cooking', 800) },
       ],
-      gallery: [{ url: img('landscape', 1200), caption: 'Okinawa coast' }],
+      gallery: [
+        { url: photo('japan', 'okinawa'), caption: 'Okinawa' },
+        { url: photo('japan', 'okinawa-kerama-snorkel', 800), caption: 'Kerama Islands' },
+        { url: photo('japan', 'okinawa-churaumi-aquarium', 800), caption: 'Churaumi Aquarium' },
+        { url: photo('japan', 'okinawa-shuri-castle', 800), caption: 'Shuri Castle' },
+        { url: photo('japan', 'okinawa-kouri-bridge', 800), caption: 'Kouri Island bridge' },
+        { url: photo('japan', 'okinawa-home-cooking', 800), caption: 'Okinawan home cooking' },
+      ],
     },
     {
       slug: 'hokkaido',
@@ -95,7 +116,7 @@ export const japan: Destination = {
         { rank: 4, title: 'Onsen in Noboribetsu', description: 'Soak in sulphur springs next to the steaming "Hell Valley".', imageUrl: img('lake', 800) },
         { rank: 5, title: 'Fresh seafood in Otaru', description: 'Uni, crab and salmon roe bowls in a canal-side harbour town.', imageUrl: img('japanStreet', 800) },
       ],
-      gallery: [{ url: img('mountains', 1200), caption: 'Hokkaido in winter' }],
+      gallery: [{ url: photo('japan', 'hokkaido'), caption: 'Hokkaido' }],
     },
   ],
 };

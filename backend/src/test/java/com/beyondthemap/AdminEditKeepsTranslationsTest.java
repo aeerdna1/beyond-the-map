@@ -115,13 +115,15 @@ class AdminEditKeepsTranslationsTest {
                 .andExpect(jsonPath("$.activities", hasSize(5)))
                 .andExpect(jsonPath("$.activities[0].description", startsWith("Plimbă-te la răsărit")))
                 .andExpect(jsonPath("$.activities[1].title").value("Pădurea de bambus Arashiyama și Tenryu-ji"))
-                .andExpect(jsonPath("$.gallery[*].caption", contains("Pagoda Yasaka", "Felinare în Gion")));
+                .andExpect(jsonPath("$.gallery[*].caption", contains("Kyoto", "Fushimi Inari", "Pădurea de bambus Arashiyama",
+                        "Gion la apus", "Kinkaku-ji, Pavilionul de Aur", "Ceremonia ceaiului")));
 
         // English readers see the edits.
         mvc.perform(get("/api/destinations/japan/places/kyoto"))
                 .andExpect(jsonPath("$.description").value("Edited English description of Kyoto"))
                 .andExpect(jsonPath("$.activities[1].title").value("Edited English title, rank 2"))
-                .andExpect(jsonPath("$.gallery[*].caption", contains("Yasaka Pagoda", "Lanterns in Gion")));
+                .andExpect(jsonPath("$.gallery[*].caption", contains("Kyoto", "Fushimi Inari", "Arashiyama Bamboo Grove",
+                        "Gion at dusk", "Kinkaku-ji, the Golden Pavilion", "Tea ceremony")));
     }
 
     @Test

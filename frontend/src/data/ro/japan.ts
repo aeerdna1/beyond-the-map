@@ -2,7 +2,8 @@ import type { DestinationTranslation } from '../../types';
 
 // Romanian text for src/data/japan.ts. Only texts that differ from English are listed:
 // names that stay the same (Tokyo, Kyoto, teamLab Planets, ...) are simply left out.
-// Places are keyed by slug, activities by rank and gallery captions follow the English order.
+// Places are keyed by slug, activities by rank and gallery captions follow the English order
+// (null keeps the English caption, e.g. place names that are the same in Romanian).
 export const japan: DestinationTranslation = {
   name: 'Japonia',
   tagline: 'Nopți de neon, temple liniștite și arta micilor detalii.',
@@ -20,7 +21,7 @@ export const japan: DestinationTranslation = {
         4: { description: 'Mergi desculț prin apă și prin camere cu oglinzi într-un muzeu imersiv de artă digitală.' },
         5: { title: 'Excursie de o zi la Muntele Fuji / Hakone', description: 'Izvoare termale, o corabie de pirați pe lacul Ashi și - într-o zi senină - Fuji în toată splendoarea lui.' },
       },
-      gallery: ['Panorama orașului Tokyo', 'Felinare seara', 'Muntele Fuji văzut de la Pagoda Chureito'],
+      gallery: [null, 'Intersecția Shibuya noaptea', 'Senso-ji la răsărit', 'Tsukiji Outer Market', null, 'Muntele Fuji'],
     },
     kyoto: {
       description: 'Vechea capitală imperială: case de lemn machiya, grădini cu mușchi și felinare care strălucesc pe ulițe înguste.',
@@ -32,7 +33,7 @@ export const japan: DestinationTranslation = {
         4: { title: 'Kinkaku-ji, Pavilionul de Aur', description: 'Un templu acoperit cu foiță de aur, oglindit perfect în iazul din fața lui.' },
         5: { title: 'O ceremonie a ceaiului sau o cină kaiseki', description: 'Încetinește ritmul cu un matcha într-o cameră cu tatami sau cu un festin sezonier cu multe feluri.' },
       },
-      gallery: ['Pagoda Yasaka', 'Felinare în Gion'],
+      gallery: [null, null, 'Pădurea de bambus Arashiyama', 'Gion la apus', 'Kinkaku-ji, Pavilionul de Aur', 'Ceremonia ceaiului'],
     },
     osaka: {
       description: 'Bucătăria Japoniei: gălăgioasă, prietenoasă și obsedată de street food.',
@@ -44,7 +45,7 @@ export const japan: DestinationTranslation = {
         4: { title: 'Excursie de o zi la Nara', description: 'Înclină-te în fața căprioarelor prietenoase și vezi statuia uriașă a lui Buddha din Todai-ji.' },
         5: { title: 'Umeda Sky Building la apus', description: 'Un observator în aer liber, o „grădină plutitoare” la 173 m deasupra orașului.' },
       },
-      gallery: ['Osaka noaptea'],
+      gallery: [null, 'Street food în Dotonbori', 'Castelul Osaka', 'Piața Kuromon', null, 'Umeda Sky Building la apus'],
     },
     okinawa: {
       description: 'Partea tropicală a Japoniei: apă turcoaz, recife de corali și o cultură insulară relaxată.',
@@ -56,7 +57,7 @@ export const japan: DestinationTranslation = {
         4: { title: 'Cu mașina pe podul spre insula Kouri', description: 'Un pod de doi kilometri care pare să plutească deasupra apelor turcoaz, puțin adânci.' },
         5: { title: 'Bucătărie tradițională din Okinawa', description: 'Goya champuru și cartof dulce mov - dieta longevității.' },
       },
-      gallery: ['Coasta din Okinawa'],
+      gallery: [null, 'Insulele Kerama', 'Acvariul Churaumi', 'Castelul Shuri', 'Podul spre insula Kouri', 'Bucătărie tradițională din Okinawa'],
     },
     hokkaido: {
       description: 'Nordul sălbatic al Japoniei: zăpadă pufoasă, câmpuri de lavandă și izvoare termale aburinde.',
@@ -68,7 +69,6 @@ export const japan: DestinationTranslation = {
         4: { title: 'Onsen în Noboribetsu', description: 'Relaxează-te în izvoare cu sulf, lângă aburinda „Vale a Iadului”.' },
         5: { title: 'Fructe de mare proaspete în Otaru', description: 'Boluri cu uni, crab și icre de somon într-un orășel-port cu canale.' },
       },
-      gallery: ['Hokkaido iarna'],
     },
   },
 };

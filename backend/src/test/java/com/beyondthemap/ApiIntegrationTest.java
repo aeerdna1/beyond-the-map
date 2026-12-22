@@ -114,8 +114,9 @@ class ApiIntegrationTest {
                 .andExpect(jsonPath("$.activities[0].title").value("Fushimi Inari"))
                 .andExpect(jsonPath("$.activities[0].description", startsWith("Plimbă-te la răsărit")))
                 .andExpect(jsonPath("$.activities[3].title").value("Kinkaku-ji, Pavilionul de Aur"))
-                .andExpect(jsonPath("$.gallery[0].caption").value("Pagoda Yasaka"))
-                .andExpect(jsonPath("$.gallery[1].caption").value("Felinare în Gion"));
+                // Same name in both languages (null in the translation): English caption.
+                .andExpect(jsonPath("$.gallery[0].caption").value("Kyoto"))
+                .andExpect(jsonPath("$.gallery[2].caption").value("Pădurea de bambus Arashiyama"));
     }
 
     @Test
@@ -125,7 +126,7 @@ class ApiIntegrationTest {
                     .andExpect(status().isOk())
                     .andExpect(header().string("Content-Language", "en"))
                     .andExpect(jsonPath("$.funFact", containsString("1,600")))
-                    .andExpect(jsonPath("$.gallery[0].caption").value("Yasaka Pagoda"));
+                    .andExpect(jsonPath("$.gallery[2].caption").value("Arashiyama Bamboo Grove"));
         }
         mvc.perform(get("/api/destinations"))
                 .andExpect(header().string("Content-Language", "en"))
